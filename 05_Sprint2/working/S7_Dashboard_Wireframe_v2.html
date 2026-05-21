@@ -1,0 +1,2081 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work in Fintech AI Summit 2026 · Admin Dashboard · S7 Wireframe v2</title>
+<style>
+:root {
+  /* Color · OKLCH · Restrained · cool-grey hue 245 · single blue accent */
+  --bg: oklch(99% 0.002 245);
+  --surface: oklch(100% 0 0);
+  --sidebar-bg: oklch(96.5% 0.005 245);
+  --panel-bg: oklch(98% 0.003 245);
+  --border: oklch(91% 0.006 245);
+  --border-strong: oklch(83% 0.008 245);
+  --text: oklch(22% 0.01 245);
+  --text-muted: oklch(48% 0.012 245);
+  --text-subtle: oklch(62% 0.01 245);
+  --accent: oklch(48% 0.14 245);
+  --accent-hover: oklch(42% 0.15 245);
+  --accent-soft: oklch(95% 0.025 245);
+  --warn: oklch(72% 0.14 70);
+  --warn-bg: oklch(96% 0.04 75);
+  --danger: oklch(56% 0.20 27);
+  --danger-bg: oklch(95% 0.03 27);
+  --danger-hover: oklch(50% 0.21 27);
+  --breach: oklch(28% 0.02 245);
+  --breach-bg: oklch(92% 0.005 245);
+  --ok: oklch(58% 0.13 152);
+  --ok-bg: oklch(95% 0.04 152);
+  --info-bg: oklch(96% 0.022 230);
+
+  /* Space · 4pt */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
+
+  /* Radius */
+  --r-1: 4px; --r-2: 6px; --r-3: 8px;
+
+  /* Type · fixed rem · 1.125 ratio */
+  --t-xs: 0.75rem; --t-sm: 0.8125rem; --t-base: 0.875rem; --t-md: 0.9375rem; --t-lg: 1.0625rem; --t-xl: 1.25rem;
+
+  /* Z */
+  --z-dropdown: 100; --z-sticky: 200; --z-slide: 300; --z-modal-bd: 400; --z-modal: 500; --z-toast: 600; --z-tooltip: 700;
+
+  /* Layout */
+  --sidebar-w: 200px;
+  --panel-w: 360px;
+  --desc-w: 36%;
+  --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.04);
+  --shadow-md: 0 4px 16px oklch(0% 0 0 / 0.08);
+  --shadow-lg: 0 16px 48px oklch(0% 0 0 / 0.14);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; font-size: var(--t-base); line-height: 1.5; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; font-kerning: normal; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+
+/* === Screen switcher (top bar) === */
+.switcher { position: sticky; top: 0; z-index: var(--z-sticky); background: var(--surface); border-bottom: 1px solid var(--border); padding: var(--s-2) var(--s-4); display: flex; align-items: center; gap: var(--s-4); flex-wrap: wrap; }
+.switcher__title { font-size: var(--t-sm); font-weight: 600; color: var(--text); margin-right: var(--s-3); }
+.switcher__title small { color: var(--text-muted); font-weight: 400; margin-left: var(--s-2); }
+.switcher__group { display: flex; gap: var(--s-1); flex-wrap: wrap; }
+.switcher__btn { padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--r-1); background: var(--surface); color: var(--text-muted); font-size: var(--t-xs); transition: background 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out; }
+.switcher__btn:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-soft); }
+.switcher__btn[aria-current="true"] { background: var(--accent); color: oklch(100% 0 0); border-color: var(--accent); }
+.switcher__role { margin-left: auto; display: flex; gap: var(--s-1); align-items: center; font-size: var(--t-xs); color: var(--text-muted); }
+.switcher__role label { padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--r-1); cursor: pointer; }
+.switcher__role input { display: none; }
+.switcher__role input:checked + span { background: var(--accent); color: oklch(100% 0 0); border-radius: var(--r-1); padding: 4px 10px; margin: -4px -10px; }
+
+/* === Workspace shell === */
+.workspace { display: grid; grid-template-columns: 1fr; min-height: calc(100vh - 50px); position: relative; }
+.workspace__main { display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-width: 0; background: var(--bg); border-right: 1px solid var(--border); }
+
+/* Reserve right gutter when drawer is closed so the toggle tab does not overlap content */
+.workspace:not(.desc-open) { padding-right: 36px; }
+
+/* === Sidebar === */
+.sidebar { background: var(--sidebar-bg); border-right: 1px solid var(--border); padding: var(--s-4) var(--s-3); display: flex; flex-direction: column; gap: var(--s-3); }
+.sidebar__brand { display: flex; align-items: center; gap: var(--s-2); padding: 0 var(--s-2) var(--s-3); border-bottom: 1px solid var(--border); }
+.sidebar__brand-mark { width: 24px; height: 24px; border-radius: var(--r-1); background: var(--accent); color: oklch(100% 0 0); display: grid; place-items: center; font-weight: 700; font-size: 0.6875rem; letter-spacing: 0.04em; }
+.sidebar__brand-name { font-size: var(--t-sm); font-weight: 600; line-height: 1.2; }
+.sidebar__brand-text { display: flex; flex-direction: column; gap: 1px; }
+.sidebar__brand-sub { font-size: 0.65rem; color: var(--text-subtle); letter-spacing: 0.05em; text-transform: uppercase; }
+.sidebar__nav { display: flex; flex-direction: column; gap: 2px; }
+.sidebar__item { display: flex; align-items: center; gap: var(--s-2); padding: 6px var(--s-2); border-radius: var(--r-1); color: var(--text-muted); font-size: var(--t-sm); cursor: pointer; transition: background 150ms ease-out, color 150ms ease-out; border: none; background: transparent; text-align: left; width: 100%; }
+.sidebar__item:hover { background: var(--accent-soft); color: var(--text); }
+.sidebar__item[aria-current="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.sidebar__item .icon { width: 16px; height: 16px; flex: 0 0 16px; opacity: 0.7; }
+.sidebar__item[aria-current="true"] .icon { opacity: 1; }
+.sidebar__divider { height: 1px; background: var(--border); margin: var(--s-2) 0; }
+.sidebar__user { margin-top: auto; padding: var(--s-2); display: flex; align-items: center; gap: var(--s-2); border-top: 1px solid var(--border); }
+.sidebar__avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: oklch(100% 0 0); display: grid; place-items: center; font-size: var(--t-xs); font-weight: 600; }
+.sidebar__user-name { font-size: var(--t-sm); font-weight: 500; }
+.sidebar__user-role { font-size: var(--t-xs); color: var(--text-subtle); }
+
+/* === Main content === */
+.content { padding: var(--s-5) var(--s-6); min-width: 0; overflow-x: auto; }
+.content__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-5); }
+.content__title { font-size: var(--t-xl); font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+.content__sub { font-size: var(--t-sm); color: var(--text-muted); margin: 4px 0 0; }
+.crumbs { display: flex; gap: var(--s-1); align-items: center; font-size: var(--t-xs); color: var(--text-subtle); margin-bottom: var(--s-3); }
+.crumbs span + span::before { content: "›"; margin: 0 6px; color: var(--text-subtle); }
+
+/* === Screen panels (one per screen) === */
+.screen { display: none; }
+.screen[aria-current="true"] { display: block; }
+
+/* === Description panel (right) — collapsible drawer === */
+.desc-toggle {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 36px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--panel-bg); border: none; border-left: 1px solid var(--border);
+  cursor: pointer; z-index: 40; padding: 0;
+  transition: background 150ms ease-out, color 150ms ease-out;
+}
+.desc-toggle:hover { background: var(--accent-soft); }
+.desc-toggle__label {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-muted); white-space: nowrap;
+}
+.desc-toggle:hover .desc-toggle__label { color: var(--accent); }
+.workspace.desc-open .desc-toggle { display: none; }
+
+.desc {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: var(--desc-w); background: var(--panel-bg);
+  border-left: 1px solid var(--border);
+  padding: var(--s-5) var(--s-4); overflow-y: auto;
+  z-index: 50; transform: translateX(100%);
+  transition: transform 240ms cubic-bezier(0.4, 0, 0.1, 1);
+  box-shadow: -8px 0 32px oklch(0% 0 0 / 0.06);
+}
+.workspace.desc-open .desc { transform: translateX(0); }
+
+.desc-close {
+  position: absolute; top: var(--s-3); right: var(--s-3);
+  width: 28px; height: 28px; display: grid; place-items: center;
+  border-radius: var(--r-1); background: transparent; border: none;
+  color: var(--text-muted); font-size: 20px; line-height: 1; cursor: pointer;
+}
+.desc-close:hover { background: var(--accent-soft); color: var(--accent); }
+
+.desc__dev-note {
+  display: block; font-size: var(--t-xs); color: var(--text-subtle);
+  letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600;
+  padding: 4px 8px; background: var(--border); border-radius: var(--r-1);
+  margin-bottom: var(--s-4); width: fit-content;
+}
+.desc__head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--s-3); gap: var(--s-3); }
+.desc__title { font-size: var(--t-sm); font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--text-muted); margin: 0; }
+.desc__meta { font-size: var(--t-xs); color: var(--text-subtle); }
+.desc__intro { font-size: var(--t-sm); color: var(--text); margin: 0 0 var(--s-4); line-height: 1.55; }
+.desc__intro strong { font-weight: 600; }
+.desc table { width: 100%; border-collapse: collapse; font-size: var(--t-xs); }
+.desc th, .desc td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.desc th { font-weight: 600; color: var(--text-muted); position: sticky; top: 0; background: var(--panel-bg); }
+.desc tbody tr:last-child td { border-bottom: 0; }
+.desc td code { font-size: 0.7rem; background: var(--accent-soft); color: var(--accent); padding: 1px 5px; border-radius: 3px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.desc__id { font-weight: 600; color: var(--text); white-space: nowrap; }
+.desc__pillrow { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.desc__pill { font-size: 0.6875rem; padding: 1px 6px; border-radius: 3px; background: var(--border); color: var(--text-muted); }
+.desc__pill--lock { background: var(--info-bg); color: var(--accent); }
+.desc__pill--own { background: var(--accent-soft); color: var(--accent); }
+
+/* === Cohort overview · landing === */
+.hero { padding: var(--s-5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-3); margin-bottom: var(--s-5); }
+.hero__label { font-size: var(--t-xs); color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 var(--s-2); }
+.hero__title { font-size: var(--t-md); font-weight: 600; margin: 0 0 var(--s-3); }
+.search { position: relative; }
+.search__input { width: 100%; padding: 10px 14px 10px 36px; border: 1px solid var(--border); border-radius: var(--r-2); background: var(--bg); font-size: var(--t-base); color: var(--text); transition: border-color 150ms ease-out, background 150ms ease-out; }
+.search__input:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+.search__icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--text-subtle); }
+.search__results { margin-top: var(--s-2); border: 1px solid var(--border); border-radius: var(--r-2); background: var(--surface); overflow: hidden; box-shadow: var(--shadow-sm); }
+.search__row { display: grid; grid-template-columns: 16px 1.5fr 2fr 1fr 1fr; gap: var(--s-3); align-items: center; padding: 10px var(--s-3); font-size: var(--t-sm); border-top: 1px solid var(--border); cursor: pointer; transition: background 120ms ease-out; }
+.search__row:first-child { border-top: 0; }
+.search__row:hover { background: var(--accent-soft); }
+.search__row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.search__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.search__dot--warn { background: var(--warn); }
+.search__dot--danger { background: var(--danger); }
+.search__dot--mute { background: var(--text-subtle); }
+.search__name { font-weight: 500; color: var(--text); }
+.search__meta { color: var(--text-muted); font-size: var(--t-xs); }
+.search__meta code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.75rem; color: var(--text); }
+.search__empty { padding: var(--s-4); text-align: center; color: var(--text-subtle); font-size: var(--t-sm); }
+
+/* === At-a-glance tiles === */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--s-3); margin-bottom: var(--s-5); }
+.tile { padding: var(--s-4); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-3); cursor: pointer; transition: border-color 150ms ease-out, background 150ms ease-out; }
+.tile:hover { border-color: var(--accent); background: var(--accent-soft); }
+.tile__label { font-size: var(--t-xs); color: var(--text-muted); margin: 0; letter-spacing: 0.02em; text-transform: uppercase; }
+.tile__value { font-size: 1.625rem; font-weight: 600; margin: 6px 0 0; color: var(--text); letter-spacing: -0.02em; }
+.tile__value small { font-size: var(--t-sm); color: var(--text-muted); font-weight: 400; margin-left: 4px; }
+.tile__delta { font-size: var(--t-xs); color: var(--text-subtle); margin: 2px 0 0; }
+
+/* === Activity feed === */
+.section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-3); padding: var(--s-4) var(--s-5); }
+.section__head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--s-3); }
+.section__title { font-size: var(--t-md); font-weight: 600; margin: 0; }
+.section__sub { font-size: var(--t-xs); color: var(--text-muted); }
+.feed { display: flex; flex-direction: column; gap: var(--s-2); }
+.feed__row { display: grid; grid-template-columns: 88px 1fr auto; gap: var(--s-3); padding: 8px 0; border-bottom: 1px solid var(--border); align-items: baseline; font-size: var(--t-sm); }
+.feed__row:last-child { border-bottom: 0; }
+.feed__time { color: var(--text-subtle); font-size: var(--t-xs); }
+.feed__text { color: var(--text); }
+.feed__text strong { font-weight: 500; }
+.feed__tag { font-size: var(--t-xs); padding: 2px 8px; border-radius: 3px; background: var(--border); color: var(--text-muted); }
+.feed__tag--boot { background: var(--danger-bg); color: var(--danger); }
+.feed__tag--ext { background: var(--info-bg); color: var(--accent); }
+.feed__tag--int { background: var(--warn-bg); color: var(--warn); }
+.feed__tag--amb { background: var(--accent-soft); color: var(--accent); }
+
+/* === Tables (boot queue · ambassador inbox · admin override · review queue) === */
+.toolbar { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; padding: var(--s-3) var(--s-4); background: var(--surface); border: 1px solid var(--border); border-bottom: 0; border-radius: var(--r-3) var(--r-3) 0 0; }
+.toolbar__chips { display: flex; gap: 4px; }
+.chip { padding: 4px 10px; border: 1px solid var(--border); border-radius: 99px; background: var(--surface); color: var(--text-muted); font-size: var(--t-xs); cursor: pointer; transition: background 120ms ease-out, color 120ms ease-out; }
+.chip:hover { background: var(--accent-soft); color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); color: oklch(100% 0 0); border-color: var(--accent); }
+.toolbar__spacer { flex: 1; }
+.toolbar__sort { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--r-1); background: var(--surface); color: var(--text-muted); font-size: var(--t-xs); }
+.toolbar__sort select { border: none; background: transparent; font: inherit; color: var(--text); }
+
+.table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 0 0 var(--r-3) var(--r-3); overflow: hidden; }
+.tbl { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
+.tbl th { text-align: left; font-weight: 500; font-size: var(--t-xs); color: var(--text-muted); padding: 10px var(--s-3); border-bottom: 1px solid var(--border); background: var(--panel-bg); position: sticky; top: 0; }
+.tbl td { padding: 10px var(--s-3); border-bottom: 1px solid var(--border); color: var(--text); vertical-align: middle; }
+.tbl tbody tr { cursor: pointer; transition: background 120ms ease-out; }
+.tbl tbody tr:hover { background: var(--accent-soft); }
+.tbl tbody tr:last-child td { border-bottom: 0; }
+.tbl tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tbl td.num { text-align: right; }
+.tbl__name { font-weight: 500; }
+.tbl__meta { font-size: var(--t-xs); color: var(--text-subtle); }
+
+.iconbtn { width: 28px; height: 28px; border-radius: var(--r-1); border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); display: inline-grid; place-items: center; position: relative; transition: background 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out; }
+.iconbtn::before { content: ''; position: absolute; inset: -8px; }
+.iconbtn:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-soft); }
+.iconbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.iconbtn .icon { width: 14px; height: 14px; }
+
+/* === Badges === */
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--r-1); font-size: var(--t-xs); font-weight: 500; }
+.badge--sla-amber { background: var(--warn-bg); color: oklch(45% 0.14 70); }
+.badge--sla-red { background: var(--danger-bg); color: var(--danger); }
+.badge--sla-breach { background: var(--breach-bg); color: var(--breach); }
+.badge--cause { background: transparent; color: var(--text-muted); border: 1px solid var(--border-strong); }
+.badge--cause-unreach { background: transparent; color: var(--text-muted); border: 1px solid var(--border-strong); }
+.badge--cause-diseng { background: transparent; color: var(--text); border: 1px solid var(--border-strong); }
+.badge--cause-fwd { background: var(--accent-soft); color: var(--accent); }
+.badge--status { background: var(--accent-soft); color: var(--accent); }
+.badge--retry { background: var(--warn-bg); color: oklch(45% 0.14 70); display: inline-flex; align-items: center; gap: 6px; }
+.badge--retry strong { font-weight: 600; }
+.badge--retry-red { background: var(--danger-bg); color: var(--danger); }
+.badge--via { background: var(--accent-soft); color: var(--accent); margin-left: 6px; font-size: 0.6875rem; cursor: pointer; }
+.badge--admin { background: oklch(95% 0.02 290); color: oklch(40% 0.14 290); }
+.dot-spinner { width: 10px; height: 10px; border: 1.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 900ms linear infinite; opacity: 0.85; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Pagination */
+.pager { display: flex; gap: 2px; padding: 10px var(--s-3); justify-content: flex-end; background: var(--panel-bg); border-top: 1px solid var(--border); }
+.pager button { padding: 4px 10px; font-size: var(--t-xs); border: 1px solid var(--border); border-radius: var(--r-1); background: var(--surface); color: var(--text-muted); }
+.pager button[aria-current="true"] { background: var(--accent); color: oklch(100% 0 0); border-color: var(--accent); }
+.pager button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* === Slide-in panel === */
+.slidepanel-backdrop { position: fixed; inset: 0; background: oklch(0% 0 0 / 0); z-index: calc(var(--z-slide) - 1); pointer-events: none; transition: background 180ms ease-out; }
+.slidepanel-backdrop[data-open="true"] { background: oklch(0% 0 0 / 0.08); pointer-events: auto; }
+.slidepanel { position: fixed; right: 0; top: 0; height: 100vh; width: var(--panel-w); background: var(--surface); border-left: 1px solid var(--border); box-shadow: var(--shadow-md); z-index: var(--z-slide); transform: translateX(100%); transition: transform 200ms cubic-bezier(0.4, 0, 0.1, 1); display: flex; flex-direction: column; }
+.slidepanel[data-open="true"] { transform: translateX(0); }
+.slidepanel__head { padding: var(--s-4) var(--s-4) var(--s-3); border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); }
+.slidepanel__title { font-size: var(--t-md); font-weight: 600; margin: 0; }
+.slidepanel__sub { font-size: var(--t-xs); color: var(--text-muted); margin: 2px 0 0; }
+.slidepanel__close { width: 28px; height: 28px; border-radius: var(--r-1); border: none; background: transparent; color: var(--text-muted); display: grid; place-items: center; }
+.slidepanel__close:hover { background: var(--accent-soft); color: var(--accent); }
+.slidepanel__body { padding: var(--s-4); overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: var(--s-4); }
+.slidepanel__foot { padding: var(--s-3) var(--s-4); border-top: 1px solid var(--border); display: flex; gap: var(--s-2); justify-content: flex-end; flex-wrap: wrap; background: var(--panel-bg); }
+
+.kvlist { display: grid; grid-template-columns: 110px 1fr; gap: 6px var(--s-3); font-size: var(--t-sm); }
+.kvlist dt { color: var(--text-muted); font-size: var(--t-xs); padding-top: 2px; }
+.kvlist dd { margin: 0; color: var(--text); }
+.kvlist dd code { font-size: 0.75rem; }
+
+.fieldgrp { display: flex; flex-direction: column; gap: 6px; }
+.fieldgrp__label { font-size: var(--t-xs); color: var(--text-muted); font-weight: 500; }
+.fieldgrp__hint { font-size: var(--t-xs); color: var(--text-subtle); }
+.fieldgrp textarea { width: 100%; min-height: 64px; resize: vertical; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--r-2); background: var(--bg); font: inherit; font-size: var(--t-sm); color: var(--text); }
+.fieldgrp textarea:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+
+.contactblock { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.contactrow { display: grid; grid-template-columns: 18px 1fr auto; gap: var(--s-2); align-items: center; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--r-2); background: var(--bg); }
+.contactrow .icon { width: 14px; height: 14px; color: var(--text-muted); }
+.contactrow__val { font-size: var(--t-sm); color: var(--text); }
+.contactrow__copy { font-size: 0.7rem; color: var(--text-muted); border: 1px solid var(--border); border-radius: 3px; padding: 1px 6px; background: transparent; }
+.contactrow__copy:hover { background: var(--accent-soft); color: var(--accent); }
+
+.context-block { padding: var(--s-3); border: 1px solid var(--border); border-radius: var(--r-2); background: var(--bg); }
+.context-block__title { font-size: var(--t-xs); color: var(--text-muted); margin: 0 0 var(--s-2); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Cat 9 panel-specific */
+.counter-inline { font-size: var(--t-sm); color: var(--text-muted); padding: 8px 10px; background: var(--accent-soft); border-radius: var(--r-2); }
+.counter-inline strong { color: var(--accent); font-weight: 600; }
+.banner { padding: 10px var(--s-3); background: var(--warn-bg); color: oklch(38% 0.16 60); border-radius: var(--r-2); font-size: var(--t-sm); display: flex; align-items: center; gap: var(--s-2); }
+.banner__icon { width: 16px; height: 16px; flex: 0 0 16px; }
+.banner--ro { background: var(--accent-soft); color: var(--accent); }
+.btnrow { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+
+/* Buttons · all 8 states designed */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px var(--s-3); border-radius: var(--r-2); font-size: var(--t-sm); font-weight: 500; border: 1px solid transparent; transition: background 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out; line-height: 1.2; }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn--primary-danger { background: var(--danger); color: oklch(100% 0 0); border-color: var(--danger); }
+.btn--primary-danger:hover:not(:disabled) { background: var(--danger-hover); border-color: var(--danger-hover); }
+.btn--secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+.btn--secondary:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-soft); }
+.btn--ghost { background: transparent; color: var(--text-muted); }
+.btn--ghost:hover { background: var(--accent-soft); color: var(--accent); }
+.btn--primary { background: var(--accent); color: oklch(100% 0 0); border-color: var(--accent); }
+.btn--primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+.btn--sm { padding: 4px 10px; font-size: var(--t-xs); }
+.btn--block { width: 100%; }
+
+/* Modal */
+dialog.modal { padding: 0; border: none; border-radius: var(--r-3); width: 480px; max-width: calc(100vw - 32px); background: var(--surface); box-shadow: var(--shadow-lg); border-top: 2px solid var(--danger); }
+dialog.modal::backdrop { background: oklch(0% 0 0 / 0.5); }
+.modal__body { padding: var(--s-5); }
+.modal__title { font-size: var(--t-lg); font-weight: 600; margin: 0 0 var(--s-2); }
+.modal__lead { font-size: var(--t-sm); color: var(--text); margin: 0 0 var(--s-4); line-height: 1.55; }
+.modal__lead strong { font-weight: 600; }
+.modal__steps-head { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin: 0 0 var(--s-2); }
+.modal__steps { padding-left: 20px; margin: 0 0 var(--s-5); font-size: var(--t-sm); color: var(--text); }
+.modal__steps li { padding: 2px 0; }
+.modal__steps li code { font-size: 0.75rem; }
+.modal__foot { display: flex; justify-content: flex-end; gap: var(--s-2); padding: var(--s-3) var(--s-5); border-top: 1px solid var(--border); background: var(--panel-bg); border-radius: 0 0 var(--r-3) var(--r-3); }
+
+/* Selection-side specifics */
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s-3); margin-bottom: var(--s-4); }
+.chart { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-3); padding: var(--s-4); }
+.chart__label { font-size: var(--t-xs); color: var(--text); margin: 0 0 var(--s-3); letter-spacing: 0.02em; text-transform: uppercase; font-weight: 600; }
+.chart__label small { display: block; font-size: 0.6rem; font-weight: 400; color: var(--text-subtle); text-transform: none; letter-spacing: 0; margin-top: 2px; }
+.chart__row { display: grid; grid-template-columns: 80px 1fr 32px; gap: var(--s-2); align-items: center; font-size: var(--t-xs); margin-bottom: 4px; color: var(--text); }
+.chart__bar { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; position: relative; }
+.chart__bar span { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.chart__bar span.alt { background: var(--ok); }
+.chart__num { text-align: right; color: var(--text-muted); }
+
+.cleanup { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-3); padding: var(--s-4); }
+.cleanup__title { font-size: var(--t-md); font-weight: 600; margin: 0 0 var(--s-3); display: flex; align-items: baseline; gap: var(--s-2); }
+.cleanup__title small { font-size: var(--t-xs); color: var(--text-muted); font-weight: 400; }
+.cleanup__row { display: grid; grid-template-columns: 1.2fr 2fr 1fr; gap: var(--s-3); align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: var(--t-sm); }
+.cleanup__row:last-child { border-bottom: 0; }
+.cleanup__raw { color: var(--text-muted); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: var(--t-xs); }
+select.dropdown { padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--r-1); background: var(--surface); font: inherit; font-size: var(--t-sm); color: var(--text); width: 100%; }
+select.dropdown:focus { outline: 2px solid var(--accent); outline-offset: -2px; border-color: var(--accent); }
+
+/* Selection pipeline (s_pipe) */
+.pipeline { display: flex; align-items: stretch; gap: var(--s-2); margin-bottom: var(--s-4); flex-wrap: wrap; }
+.pipeline__tile { flex: 1; min-width: 160px; padding: var(--s-4); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-3); cursor: pointer; transition: border-color 150ms ease-out, background 150ms ease-out; text-align: left; }
+.pipeline__tile:hover { border-color: var(--accent); background: var(--accent-soft); }
+.pipeline__stage { font-size: var(--t-xs); color: var(--text-muted); margin: 0; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500; }
+.pipeline__label { font-size: var(--t-md); font-weight: 600; margin: 4px 0 var(--s-2); color: var(--text); }
+.pipeline__count { font-size: 1.5rem; font-weight: 600; margin: 0; color: var(--text); letter-spacing: -0.02em; }
+.pipeline__count small { font-size: var(--t-sm); color: var(--text-muted); font-weight: 400; margin-left: 4px; }
+.pipeline__sub { font-size: var(--t-xs); color: var(--text-subtle); margin: 2px 0 0; }
+.pipeline__arrow { display: inline-flex; align-items: center; color: var(--text-subtle); font-size: var(--t-md); padding: 0 4px; align-self: center; }
+.pipeline-actions { display: flex; gap: var(--s-2); margin-bottom: var(--s-5); }
+
+/* Phase indicator (cohort context · top of each operational screen) */
+.cohort-context { display: flex; align-items: center; gap: var(--s-3); padding: 10px var(--s-4); background: var(--info-bg); border: 1px solid var(--accent-soft); border-radius: var(--r-2); margin-bottom: var(--s-4); font-size: var(--t-xs); flex-wrap: wrap; }
+.cohort-context__label { color: var(--accent); font-weight: 600; }
+.cohort-context__phase { color: var(--text); font-weight: 500; padding: 2px 8px; background: var(--surface); border: 1px solid var(--accent-soft); border-radius: var(--r-1); }
+.cohort-context__meta { color: var(--text-muted); }
+
+/* Sidebar section divider */
+.sidebar__section { font-size: 0.6rem; color: var(--text-subtle); padding: var(--s-3) var(--s-2) var(--s-1); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
+.sidebar__section:not(:first-of-type) { margin-top: var(--s-2); border-top: 1px solid var(--border); padding-top: var(--s-3); }
+
+/* Mini pipeline indicator (stage progression on each stage screen) */
+.pipeline-mini { display: flex; align-items: center; gap: 6px; margin-bottom: var(--s-4); padding: var(--s-3) var(--s-4); background: var(--panel-bg); border: 1px solid var(--border); border-radius: var(--r-3); flex-wrap: wrap; }
+.pipeline-mini__dot { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; cursor: pointer; transition: background 150ms ease-out; padding: 6px 10px; border-radius: var(--r-1); border: none; background: transparent; text-align: left; font: inherit; }
+.pipeline-mini__dot:hover { background: var(--accent-soft); }
+.pipeline-mini__dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pipeline-mini__dot[aria-current="true"] { background: var(--accent-soft); }
+.pipeline-mini__dot[aria-current="true"] .pipeline-mini__stage { color: var(--accent); }
+.pipeline-mini__dot[aria-current="true"] .pipeline-mini__label { color: var(--accent); font-weight: 600; }
+.pipeline-mini__dot[aria-current="true"] .pipeline-mini__circle { background: var(--accent); border-color: var(--accent); }
+.pipeline-mini__circle { width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--border-strong); display: inline-block; margin-bottom: 2px; }
+.pipeline-mini__stage { font-size: 0.65rem; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 500; }
+.pipeline-mini__label { font-size: var(--t-xs); color: var(--text-muted); }
+.pipeline-mini__arrow { color: var(--text-subtle); font-size: var(--t-sm); padding: 0 2px; }
+.pipeline-mini__back { margin-left: auto; font-size: var(--t-xs); color: var(--text-muted); padding: 6px 10px; border-radius: var(--r-1); cursor: pointer; border: none; background: transparent; }
+.pipeline-mini__back:hover { background: var(--accent-soft); color: var(--accent); }
+
+/* Callout (status meanings · helper banners) */
+.callout { padding: 10px var(--s-4); background: var(--info-bg); color: var(--text); border: 1px solid var(--accent-soft); border-radius: var(--r-2); margin-bottom: var(--s-3); font-size: var(--t-xs); line-height: 1.55; }
+.callout strong { font-weight: 600; color: var(--accent); }
+.callout em { font-style: normal; color: var(--text-muted); }
+
+/* CSV upload (s_csv) */
+.csv-upload__dropzone { padding: var(--s-7); background: var(--bg); border: 2px dashed var(--border-strong); border-radius: var(--r-3); text-align: center; cursor: pointer; transition: border-color 150ms ease-out, background 150ms ease-out; display: flex; flex-direction: column; align-items: center; gap: var(--s-2); margin-bottom: var(--s-4); }
+.csv-upload__dropzone:hover, .csv-upload__dropzone:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.csv-upload__dropzone:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.csv-upload__icon { width: 32px; height: 32px; color: var(--text-muted); }
+.csv-upload__hint { font-size: var(--t-md); font-weight: 500; margin: 0; color: var(--text); }
+.csv-upload__sub { font-size: var(--t-xs); color: var(--text-subtle); margin: 0; }
+.csv-upload__preview { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-3); padding: var(--s-4); margin-bottom: var(--s-4); }
+.csv-upload__preview-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--s-3); gap: var(--s-2); flex-wrap: wrap; }
+.csv-upload__commit { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
+.csv-upload__commit .note { flex: 1; margin: 0; }
+
+/* Stage 4 review queue */
+.metric-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--s-2); margin-bottom: var(--s-4); }
+.metric { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-3); padding: var(--s-3); }
+.metric__label { font-size: 0.6875rem; color: var(--text-muted); margin: 0 0 4px; letter-spacing: 0.02em; text-transform: uppercase; }
+.metric__value { font-size: var(--t-lg); font-weight: 600; margin: 0; color: var(--text); }
+.metric__value--accent { color: var(--accent); }
+.metric__value--ok { color: var(--ok); }
+.metric__value--warn { color: oklch(50% 0.14 70); }
+.metric__value--danger { color: var(--danger); }
+
+/* Admin override + Stage 5 + AdminFilter */
+.combo-section { margin-bottom: var(--s-5); }
+.combo-section h3 { font-size: var(--t-md); font-weight: 600; margin: 0 0 var(--s-3); }
+.combo-section p.sub { font-size: var(--t-xs); color: var(--text-muted); margin: -8px 0 var(--s-3); }
+.checkbox { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-sm); color: var(--text); }
+.checkbox input { accent-color: var(--accent); }
+
+.audit-meta { font-size: var(--t-xs); color: var(--text-subtle); padding: 6px 0; }
+.audit-meta code { font-size: 0.75rem; }
+
+/* Tooltip (CSS only) */
+[data-tip] { position: relative; }
+[data-tip]:hover::after, [data-tip]:focus-visible::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: var(--text); color: var(--surface); font-size: var(--t-xs); padding: 4px 8px; border-radius: var(--r-1); white-space: nowrap; z-index: var(--z-tooltip); pointer-events: none; }
+[data-tip-pos="left"]:hover::after { left: auto; right: 100%; bottom: 50%; transform: translateY(50%); margin-right: 6px; }
+
+/* Note · static doc-style helper */
+.note { font-size: var(--t-xs); color: var(--text-subtle); padding: var(--s-2) var(--s-3); background: var(--accent-soft); border-radius: var(--r-1); margin-top: var(--s-3); }
+.note strong { color: var(--accent); font-weight: 600; }
+
+/* Toast (undo affordance for non-destructive direct-commit actions · Heuristic 3 User Control) */
+.toast { position: fixed; bottom: var(--s-5); left: 50%; transform: translateX(-50%) translateY(20px); background: var(--text); color: var(--surface); padding: 12px 16px; border-radius: var(--r-2); box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-sm); z-index: var(--z-toast); opacity: 0; pointer-events: none; transition: opacity 180ms ease-out, transform 180ms ease-out; min-width: 280px; max-width: 480px; }
+.toast[data-show="true"] { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+.toast__msg { flex: 1; }
+.toast__undo { background: transparent; color: oklch(95% 0.025 245); border: 1px solid oklch(60% 0.04 245); padding: 4px 10px; border-radius: var(--r-1); font: inherit; font-size: var(--t-xs); cursor: pointer; transition: background 150ms ease-out, color 150ms ease-out; }
+.toast__undo:hover { background: var(--accent-soft); color: var(--text); }
+.toast__undo:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+
+/* Sidebar meta (count + kbd hint · Heuristic 7 Flexibility for daily power user) */
+.sidebar__meta { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-xs); color: var(--text-subtle); }
+.sidebar__kbd, .search__kbd { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.6875rem; color: var(--text-subtle); border: 1px solid var(--border); padding: 1px 5px; border-radius: 3px; background: var(--surface); min-width: 16px; text-align: center; line-height: 1.3; }
+.search__kbd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); padding: 2px 6px; pointer-events: none; }
+
+/* Hidden until role */
+[data-role-hide][data-active-role="ambassador"], [data-role-show="operator"][data-active-role="ambassador"] { display: none !important; }
+
+/* Reduced motion · honours prefers-reduced-motion · slide-in collapses to ~0ms · spinner stills without removing the retry count */
+@media (prefers-reduced-motion: reduce) {
+  .slidepanel, .slidepanel-backdrop, .toast { transition: none; }
+  .dot-spinner { animation: none; opacity: 1; }
+  .btn, .chip, .tile, .iconbtn, .tbl tbody tr, .switcher__btn, .sidebar__item, .search__input, .fieldgrp textarea, .search__row, .toast__undo { transition: none; }
+}
+
+/* Print / smaller widths */
+@media (max-width: 1200px) {
+  :root { --desc-w: 380px; --sidebar-w: 180px; }
+}
+@media (max-width: 980px) {
+  .workspace:not(.desc-open) { padding-right: 36px; }
+  .desc { width: 100%; }
+  .metric-row { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- Top: Screen switcher + role toggle (prototype scaffold)       -->
+<!-- ============================================================ -->
+<nav class="switcher" aria-label="Screen switcher">
+  <div class="switcher__title">S7 · Dashboard Wireframe v2 + Admin UI <small>WiF · 13 screens click-through</small></div>
+  <div class="switcher__group" role="tablist">
+    <button class="switcher__btn" data-go="s1"  aria-current="true">1 · Cohort overview (operator)</button>
+    <button class="switcher__btn" data-go="s2">2 · Cohort overview (ambassador)</button>
+    <button class="switcher__btn" data-go="s1q">3 · Quick Contact panel</button>
+    <button class="switcher__btn" data-go="s4">4 · Boot queue</button>
+    <button class="switcher__btn" data-go="s4c9">5 · Boot decision · full</button>
+    <button class="switcher__btn" data-go="s4cl">5b · Boot decision · combined-limit</button>
+    <button class="switcher__btn" data-go="s4md">6 · Confirm boot modal</button>
+    <button class="switcher__btn" data-go="s4ps">7 · Partial-state badge</button>
+    <button class="switcher__btn" data-go="s8">8 · Ambassador inbox</button>
+    <button class="switcher__btn" data-go="s9">9 · Ambassador action panel</button>
+    <button class="switcher__btn" data-go="s10">10 · Admin override</button>
+    <button class="switcher__btn" data-go="s_intake">11 · Pool intake</button>
+    <button class="switcher__btn" data-go="s_upload">12 · Apply Matt's decisions</button>
+  </div>
+  <div class="switcher__role" role="radiogroup" aria-label="Role view">
+    <span style="margin-right:6px;">View as:</span>
+    <label><input type="radio" name="role" value="operator" checked><span class="role-pill">Operator (Matt)</span></label>
+    <label><input type="radio" name="role" value="ambassador"><span class="role-pill">Ambassador</span></label>
+  </div>
+</nav>
+
+<div class="workspace" data-active-role="operator">
+
+  <!-- ============================================================ -->
+  <!-- Main column: sidebar + content                                -->
+  <!-- ============================================================ -->
+  <div class="workspace__main">
+
+    <!-- Sidebar (role-aware via JS) -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar__brand">
+        <span class="sidebar__brand-mark">W</span>
+        <div class="sidebar__brand-text">
+          <span class="sidebar__brand-name">Work in Fintech</span>
+          <span class="sidebar__brand-sub">AI Summit 2026</span>
+        </div>
+      </div>
+      <nav class="sidebar__nav" id="sidenav">
+        <div class="sidebar__section">Cohort operations</div>
+        <button class="sidebar__item" data-go="s1" aria-current="true">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/></svg>
+          Cohort overview
+        </button>
+        <button class="sidebar__item" data-go="s4">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h12M2 12h8"/></svg>
+          Boot queue
+          <span class="sidebar__meta">7</span>
+        </button>
+        <button class="sidebar__item" data-go="s8">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4l6 4 6-4M2 4v8h12V4"/></svg>
+          Ambassador inbox
+          <span class="sidebar__meta">3</span>
+        </button>
+        <div class="sidebar__section" data-role-show="operator">Cohort selection</div>
+        <button class="sidebar__item" data-go="s_intake" data-role-show="operator">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2h7l3 3v9H3z"/><path d="M10 2v3h3"/></svg>
+          Application selection
+          <span class="sidebar__meta">1300</span>
+        </button>
+        <div class="sidebar__section" data-role-show="operator">Admin tools</div>
+        <button class="sidebar__item" data-go="s10" data-role-show="operator">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5L13 13M3 13l1.5-1.5M11.5 4.5L13 3"/></svg>
+          Admin override
+        </button>
+      </nav>
+      <div class="sidebar__user">
+        <span class="sidebar__avatar" id="userAvatar">M</span>
+        <div>
+          <div class="sidebar__user-name" id="userName">Matt</div>
+          <div class="sidebar__user-role" id="userRole">Operator</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <main class="content" id="content">
+
+      <!-- ============================================================ -->
+      <!-- SCREEN 1 · Cohort overview (operator view · default landing)  -->
+      <!-- ============================================================ -->
+      <section class="screen" data-screen="s1" aria-current="true" aria-labelledby="s1-h">
+        <div class="crumbs"><span>Cohort overview</span></div>
+        <div class="content__head">
+          <div>
+            <h1 class="content__title" id="s1-h">Cohort overview</h1>
+            <p class="content__sub">Operator view</p>
+          </div>
+        </div>
+
+        <div class="cohort-context">
+          <span class="cohort-context__label">Cohort 04</span>
+          <span class="cohort-context__phase">Active phase</span>
+          <span class="cohort-context__meta">AI Summit 2026 · Aug 28 · NatWest 250 Bishopsgate</span>
+        </div>
+
+        <!-- Top hero · Quick Contact (Matt #1 priority surface) -->
+        <div class="hero" id="quickContact">
+          <p class="hero__label">Quick contact</p>
+          <h2 class="hero__title">Reach a participant</h2>
+          <div class="search">
+            <svg class="search__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+            <input class="search__input" id="qcInput" placeholder="Name, email, or Discord handle (3+ characters)" aria-label="Quick contact search">
+          </div>
+          <div class="search__results" id="qcResults" hidden>
+            <button class="search__row" tabindex="0" data-quick="sarah">
+              <span class="search__dot"></span>
+              <span class="search__name">Sarah Kim</span>
+              <span class="search__meta">sarah.kim@gmail.com · <code>@sarahk</code></span>
+              <span class="search__meta">Active</span>
+              <span class="search__meta">2h ago</span>
+            </button>
+            <button class="search__row" tabindex="0" data-quick="anna">
+              <span class="search__dot search__dot--warn"></span>
+              <span class="search__name">Anna Patel</span>
+              <span class="search__meta">a.patel@outlook.com · <code>@anna_p</code></span>
+              <span class="search__meta">Disengaging</span>
+              <span class="search__meta">18h ago</span>
+            </button>
+            <button class="search__row" tabindex="0" data-quick="jamie">
+              <span class="search__dot search__dot--danger"></span>
+              <span class="search__name">Jamie Lin</span>
+              <span class="search__meta">jamie.lin@protonmail.com · <code>@jamielin</code></span>
+              <span class="search__meta">Boot review</span>
+              <span class="search__meta">31h ago</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- At-a-glance tiles -->
+        <div class="tiles">
+          <div class="tile">
+            <p class="tile__label">Active</p>
+            <p class="tile__value">47<small>/ 50</small></p>
+            <p class="tile__delta">2 in re-engagement · 1 in intervention</p>
+          </div>
+          <div class="tile" data-go="s4">
+            <p class="tile__label">Boot queue</p>
+            <p class="tile__value">7<small>open</small></p>
+            <p class="tile__delta">2 due soon · &lt;12h SLA</p>
+          </div>
+          <div class="tile" data-go="s8">
+            <p class="tile__label">Ambassador inbox</p>
+            <p class="tile__value">3<small>waiting</small></p>
+            <p class="tile__delta">1 forwarded to Matt</p>
+          </div>
+          <div class="tile">
+            <p class="tile__label">SLA due soon</p>
+            <p class="tile__value">2<small>≤12h</small></p>
+            <p class="tile__delta">across boot + ambassador queues</p>
+          </div>
+        </div>
+
+        <!-- Recent activity -->
+        <section class="section">
+          <div class="section__head">
+            <h3 class="section__title">Recent activity</h3>
+            <span class="section__sub">Last 24 hours</span>
+          </div>
+          <div class="feed">
+            <div class="feed__row"><span class="feed__time">13:48</span><span class="feed__text"><strong>Jamie Lin</strong> entered boot review (Disengagement · chase 3/3)</span><span class="feed__tag feed__tag--boot">Boot review</span></div>
+            <div class="feed__row"><span class="feed__time">12:11</span><span class="feed__text">Ambassador <strong>Priya R.</strong> started intervention on <strong>Anna Patel</strong></span><span class="feed__tag feed__tag--int">Intervention</span></div>
+            <div class="feed__row"><span class="feed__time">11:30</span><span class="feed__text"><strong>Tom Allen</strong> granted extension (counter 1/0 of 2)</span><span class="feed__tag feed__tag--ext">Extension</span></div>
+            <div class="feed__row"><span class="feed__time">09:02</span><span class="feed__text">Ambassador drop forwarded · <strong>Marcus N.</strong> awaiting Matt confirm</span><span class="feed__tag feed__tag--amb">Drop forwarded</span></div>
+            <div class="feed__row"><span class="feed__time">Yesterday 17:45</span><span class="feed__text">Boot confirmed · <strong>Leah S.</strong> removed from cohort</span><span class="feed__tag feed__tag--boot">Boot</span></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SCREEN 2 · Cohort overview (ambassador view)                  -->
+      <!-- ============================================================ -->
+      <section class="screen" data-screen="s2" aria-labelledby="s2-h">
+        <div class="crumbs"><span>Cohort overview</span></div>
+        <div class="content__head">
+          <div>
+            <h1 class="content__title" id="s2-h">Cohort overview</h1>
+            <p class="content__sub">Ambassador view · cohort-scoped data only</p>
+          </div>
+        </div>
+
+        <div class="cohort-context">
+          <span class="cohort-context__label">Cohort 04</span>
+          <span class="cohort-context__phase">Active phase</span>
+          <span class="cohort-context__meta">AI Summit 2026 · Aug 28 · NatWest 250 Bishopsgate · your cohort</span>
+        </div>
+
+        <div class="hero">
+          <p class="hero__label">Quick contact</p>
+          <h2 class="hero__title">Reach a participant in your cohort</h2>
+          <div class="search">
+            <svg class="search__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+            <input class="search__input" placeholder="Cohort 04 only · name, email, or Discord (3+ characters)" aria-label="Quick contact search">
+          </div>
+        </div>
+
+        <div class="tiles">
+          <div class="tile">
+            <p class="tile__label">Active</p>
+            <p class="tile__value">47<small>/ 50</small></p>
+            <p class="tile__delta">in your cohort</p>
+          </div>
+          <div class="tile" data-go="s4">
+            <p class="tile__label">Boot queue</p>
+            <p class="tile__value">7<small>open</small></p>
+            <p class="tile__delta">read-only · Matt confirms every boot</p>
+          </div>
+          <div class="tile" data-go="s8">
+            <p class="tile__label">Ambassador inbox</p>
+            <p class="tile__value">2<small>your queue</small></p>
+            <p class="tile__delta">1 forwarded to Matt awaiting confirm</p>
+          </div>
+          <div class="tile">
+            <p class="tile__label">SLA due soon</p>
+            <p class="tile__value">1<small>≤12h</small></p>
+            <p class="tile__delta">in your ambassador inbox</p>
+          </div>
+        </div>
+
+        <section class="section">
+          <div class="section__head"><h3 class="section__title">Recent activity</h3><span class="section__sub">Cohort 04 · last 24 hours</span></div>
+          <div class="feed">
+            <div class="feed__row"><span class="feed__time">12:11</span><span class="feed__text">You started intervention on <strong>Anna Patel</strong></span><span class="feed__tag feed__tag--int">Intervention</span></div>
+            <div class="feed__row"><span class="feed__time">09:02</span><span class="feed__text">You forwarded <strong>Marcus N.</strong> to Matt (Forward to Matt)</span><span class="feed__tag feed__tag--amb">Drop sent</span></div>
+            <div class="feed__row"><span class="feed__time">Yesterday 16:20</span><span class="feed__text">Matt granted extension to <strong>Tom Allen</strong></span><span class="feed__tag feed__tag--ext">Extension</span></div>
+          </div>
+        </section>
+
+        <p class="note"><strong>Note:</strong> Application selection and Admin override sidebar items are hidden in ambassador view (S4 §1.4 row 5 · application review reserved for Matt + 2 recruiters). Quick Contact search is scoped to your cohort only · students from other cohorts are not visible (returns "No matches" if searched).</p>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SCREEN 3 (s1q) · Quick Contact detail panel (illustrated open) -->
+      <!-- ============================================================ -->
+      <section class="screen" data-screen="s1q" aria-labelledby="s1q-h">
+        <div class="crumbs"><span>Cohort overview</span><span>Quick contact</span><span>Sarah Kim</span></div>
+        <div class="content__head">
+          <div><h1 class="content__title" id="s1q-h">Quick contact selected · Sarah Kim</h1><p class="content__sub">Slide-in detail panel illustrated as visible · close to return to landing</p></div>
+        </div>
+        <div class="hero">
+          <p class="hero__label">Quick contact</p>
+          <h2 class="hero__title">Selected · Sarah Kim</h2>
+          <p class="content__sub" style="margin-top:0">Detail panel right · contact channels + engagement context.</p>
+        </div>
+        <div class="tiles">
+          <div class="tile" data-go="s4"><p class="tile__label">Boot queue</p><p class="tile__value">7<small>open</small></p></div>
+          <div class="tile" data-go="s8"><p class="tile__label">Ambassador inbox</p><p class="tile__value">3<small>waiting</small></p></div>
+          <div class="tile"><p class="tile__label">SLA due soon</p><p class="tile__value">2<small>≤12h</small></p></div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SCREEN 4 · Boot trigger queue                                 -->
+      <!-- ============================================================ -->
+      <section class="screen" data-screen="s4" aria-labelledby="s4-h">
+        <div class="crumbs"><span>Boot queue</span></div>
+        <div class="content__head">
+          <div><h1 class="content__title" id="s4-h">Boot queue · 7 open</h1><p class="content__sub">SLA-sorted · row click for boot decision · phone icon for contact</p></div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar__chips" role="group" aria-label="Cause filter">
+            <button class="chip" aria-pressed="true">All causes</button>
+            <button class="chip">Unreachable</button>
+            <button class="chip">Disengagement</button>
+          </div>
+          <div class="toolbar__spacer"></div>
+          <label class="toolbar__sort"><span>Sort:</span><select><option>SLA due soon first</option><option>Cause</option><option>Chases</option><option>Student</option></select></label>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl" aria-label="Boot queue">
+            <thead>
+              <tr><th>SLA</th><th>Cause</th><th>Student</th><th>Ext / Int</th><th>Chases</th><th aria-label="Contact"></th></tr>
+            </thead>
+            <tbody>
+              <tr data-row="jamie" tabindex="0">
+                <td><span class="badge badge--sla-red">12h 18m left</span></td>
+                <td><span class="badge badge--cause-diseng">Disengagement</span></td>
+                <td><div class="tbl__name">Jamie Lin</div><div class="tbl__meta">Cohort 04 · Team Echo</div></td>
+                <td class="num">0 / 0</td>
+                <td class="num">3 / 3</td>
+                <td><button class="iconbtn" aria-label="Open contact" data-contact="jamie" data-tip="Contact" data-tip-pos="left"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h4l1 3-2 1a8 8 0 0 0 3 3l1-2 3 1v4a1 1 0 0 1-1 1A11 11 0 0 1 2 4a1 1 0 0 1 1-1Z"/></svg></button></td>
+              </tr>
+              <tr data-row="tom" tabindex="0">
+                <td><span class="badge badge--sla-red">10h 04m left</span></td>
+                <td><span class="badge badge--cause-unreach">Unreachable</span></td>
+                <td><div class="tbl__name">Tom Allen</div><div class="tbl__meta">Cohort 04 · Team Alpha</div></td>
+                <td class="num">1 / 0</td>
+                <td class="num">3 / 3</td>
+                <td><button class="iconbtn" aria-label="Open contact" data-contact="tom"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h4l1 3-2 1a8 8 0 0 0 3 3l1-2 3 1v4a1 1 0 0 1-1 1A11 11 0 0 1 2 4a1 1 0 0 1 1-1Z"/></svg></button></td>
+              </tr>
+              <tr data-row="anna" tabindex="0">
+                <td><span class="badge badge--sla-amber">22h 31m left</span></td>
+                <td><span class="badge badge--cause-unreach">Unreachable</span></td>
+                <td><div class="tbl__name">Anna Patel</div><div class="tbl__meta">Cohort 04 · Team Delta</div></td>
+                <td class="num">0 / 0</td>
+                <td class="num">2 / 3</td>
+                <td><button class="iconbtn" aria-label="Open contact" data-contact="anna"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h4l1 3-2 1a8 8 0 0 0 3 3l1-2 3 1v4a1 1 0 0 1-1 1A11 11 0 0 1 2 4a1 1 0 0 1 1-1Z"/></svg></button></td>
+              </tr>
+              <tr data-row="marcus" tabindex="0">
+                <td><span class="badge badge--sla-amber">19h 12m left</span></td>
+                <td><span class="badge badge--cause-diseng">Disengagement <span class="badge badge--via">ambassador note</span></span></td>
+                <td><div class="tbl__name">Marcus N.</div><div class="tbl__meta">Cohort 04 · Team Beta</div></td>
+                <td class="num">0 / 0</td>
+                <td class="num">3 / 3</td>
+                <td><button class="iconbtn" aria-label="Open contact" data-contact="marcus"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h4l1 3-2 1a8 8 0 0 0 3 3l1-2 3 1v4a1 1 0 0 1-1 1A11 11 0 0 1 2 4a1 1 0 0 1 1-1Z"/></svg></button></td>
+              </tr>
+              <tr data-row="leah" tabindex="0">
+                <td><span class="badge badge--sla-amber">21h 47m left</span></td>
+                <td><span class="badge badge--cause-diseng">Disengagement</span></td>
+                <td><div class="tbl__name">Leah S.</div><div class="tbl__meta">Cohort 04 · Team Gamma</div></td>
+                <td class="num">2 / 0</td>
+                <td class="num">3 / 3</td>
+                <td><button class="iconbtn" aria-label="Open contact" data-contact="leah"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h4l1 3-2 1a8 8 0 0 0 3 3l1-2 3 1v4a1 1 0 0 1-1 1A11 11 0 0 1 2 4a1 1 0 0 1 1-1Z"/></svg></button></td>
+              </tr>
+              <tr data-row="ravi" tabindex="0">
+                <td><span class="badge badge--sla-breach">BR · 6h over</span></td>
+                <td><span class="badge badge--cause-unreach">Unreachable</span></td>
+                <td><div class="tbl__name">Ravi M.</div><div class="tbl__meta">Cohort 04 · Team Zeta</div></td>
+                <td class="num">0 / 0</td>
+                <td class="num">3 / 3</td>
+                <td><button class="iconbtn" aria-label="Open contact"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h4l1 3-2 1a8 8 0 0 0 3 3l1-2 3 1v4a1 1 0 0 1-1 1A11 11 0 0 1 2 4a1 1 0 0 1 1-1Z"/></svg></button></td>
+              </tr>
+              <tr data-row="sofie" tabindex="0">
+                <td><span class="badge badge--sla-amber">23h 09m left</span></td>
+                <td><span class="badge badge--cause-diseng">Disengagement</span></td>
+                <td><div class="tbl__name">Sofie B.</div><div class="tbl__meta">Cohort 04 · Team Iota · partial-state</div></td>
+                <td class="num">1 / 1</td>
+                <td class="num">3 / 3</td>
+                <td><span class="badge badge--retry"><span class="dot-spinner"></span><strong>boot retry · 2/5</strong></span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pager"><button disabled>‹ Prev</button><button aria-current="true">1</button><button>2</button><button>3</button><button>Next ›</button></div>
+        </div>
+        <p class="note" data-role-show="ambassador" hidden><strong>Ambassador view:</strong> rows read-only · 3 Boot decision buttons disabled in the panel with tooltip "Matt confirms every boot".</p>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SCREEN 5 · Cat 9 view · full state (slide-in panel illustrated) -->
+      <!-- ============================================================ -->
+      <section class="screen" data-screen="s4c9" aria-labelledby="s4c9-h">
+        <div class="crumbs"><span>Boot queue</span><span>Jamie Lin · Boot decision</span></div>
+        <div class="content__head">
+          <div><h1 class="content__title" id="s4c9-h">Boot queue · Jamie Lin selected</h1><p class="content__sub">Boot decision panel slide-in · full state · 3 buttons enabled · counter under combined limit</p></div>
+        </div>
+        <div class="toolbar">
+          <div class="toolbar__chips"><button class="chip" aria-pressed="true">All causes</button><button class="chip">Unreachable</button><button class="chip">Disengagement</button></div>
+          <div class="toolbar__spacer"></div>
+          <label class="toolbar__sort"><span>Sort:</span><select><option>SLA due soon first</option></select></label>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>SLA</th><th>Cause</th><th>Student</th><th>Ext / Int</th><th>Chases</th><th></th></tr></thead>
+            <tbody>
+              <tr style="background:var(--accent-soft);"><td><span class="badge badge--sla-red">12h 18m left</span></td><td><span class="badge badge--cause-diseng">Disengagement</span></td><td><div class="tbl__name">Jamie Lin</div><div class="tbl__meta">Selected · panel open right</div></td><td class="num">0 / 0</td><td class="num">3 / 3</td><td></td></tr>
+              <tr><td><span class="badge badge--sla-red">10h 04m left</span></td><td><span class="badge badge--cause-unreach">Unreachable</span></td><td><div class="tbl__name">Tom Allen</div></td><td class="num">1 / 0</td><td class="num">3 / 3</td><td></td></tr>
+              <tr><td><span class="badge badge--sla-amber">22h 31m left</span></td><td><span class="badge badge--cause-unreach">Unreachable</span></td><td><div class="tbl__name">Anna Patel</div></td><td class="num">0 / 0</td><td class="num">2 / 3</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" data-role-show="ambassador" hidden><strong>Ambassador view:</strong> Boot decision panel opens in read-only mode · 3 buttons disabled with tooltip "Matt confirms every boot."</p>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SCREEN 5b · Cat 9 view · combined-limit reached               -->
+      <!-- ============================================================ -->
+      <section class="screen" data-screen="s4cl" aria-labelledby="s4cl-h">
+        <div class="crumbs"><span>Boot queue</span><span>Leah S. · Boot decision · combined-limit</span></div>
+        <div class="content__head">
+          <div><h1 class="content__title" id="s4cl-h">Boot decision · combined limit reached</h1><p class="content__sub">Counter 2 / 0 of 2 · two non-boot buttons disabled-but-visible · banner explains state</p></div>
+        </div>
+        <div class="toolbar">
+          <div class="toolbar__chips"><button class="chip" aria-pressed="true">All causes</button></div>
+          <div class="toolbar__spacer"></div>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>SLA</th><th>Cause</th><th>Student</th><th>Ext / Int</th><th>Chases</th><th></th></tr></thead>
+            <tbody>
+              <tr style="background:var(--accent-soft);"><td><span class="badge badge--sla-amber">21h 47m left</span></td><td><span class="badge badge--cause-diseng">Disengagement</span></td><td><div class="tbl__name">Leah S.</div><div class="tbl__meta">Selected · combined-limit reached</div></td><td class="num">2 / 0</td><td class="num">3 / 3</td><td></td></tr>
+              <tr><td><span class="badge badge--sla-red">10h 04m left</span></td><td><span class="badge badge--cause-unreach">Unreachable</span></td><td><div class="tbl__name">Tom Allen</div></td><td class="num">1 / 0</td><td class="num">3 / 3</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SCREEN 6 · Confirm boot modal (illustrated open over queue)   -->
+      <!-- ============================================================ -->
+      <section class="screen" data-screen="s4md" aria-labelledby="s4md-h">
+        <div class="crumbs"><span>Boot queue</span><span>Jamie Lin · Boot decision</span><span>Confirm boot</span></div>
+        <div class="content__head">
+          <div><h1 class="content__title" id="s4md-h">Confirm boot modal · open over queue</h1><p class="content__sub">Native dialog · backdrop dims queue · stepwise action list explains downstream actions before confirm</p></div>
+        </div>
+        <div style="opacity:0.45; pointer-events:none;">
+          <div class="toolbar"><div class="toolbar__chips"><button class="chip" aria-pressed="true">All causes</button></div></div>
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>SLA</th><th>Cause</th><th>Student</th><th>Ext / Int</th><th>Chases</th><th></th></tr></thead><tbody>
+            <tr><td><span class="badge badge--sla-red">12h 18m left</span></td><td><span class="badge badge--cause-diseng">Disengagement</span></td><td><div class="tbl__name">Jamie Lin</div></td><td class="num">0 / 0</td><td class="num">3 / 3</td><td></td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SCREEN 7 · Partial-state badge highlighted                    -->
+      <!-- ============================================================ -->
+      <section class="screen" data-screen="s4ps" aria-labelledby="s4ps-h">
+        <div class="crumbs"><span>Boot queue</span><span>Partial-state · Sofie B.</span></div>
+        <div class="content__head">
+          <div><h1 class="content__title" id="s4ps-h">Partial-state · auto-boot in progress</h1><p class="content__sub">Row stays visible · badge amber to red on retry escalation · Boot decision panel opens read-only</p></div>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>SLA</th><th>Cause</th><th>Student</th><th>Ext / Int</th><th>Chases</th><th>State</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge badge--sla-amber">23h 09m left</span></td><td><span class="badge badge--cause-diseng">Disengagement</span></td><td><div class="tbl__name">Sofie B.</div><div class="tbl__meta">Cohort 04 · Team Iota</div></td><td class="num">1 / 1</td><td class="num">3 / 3</td><td><span class="badge badge--retry"><span class="dot-spinner"></span><strong>boot retry · 2/5</strong></span></td></tr>
+              <tr data-row="karim" tabindex="0"><td><span class="badge badge--sla-breach">BR · 8h over</span></td><td><span class="badge badge--cause-unreach">Unreachable</span></td><td><div class="tbl__name">Karim H.</div><div class="tbl__meta">Cohort 04 · partial-state escalated</div></td><td class="num">2 / 0</td><td class="num">3 / 3</td><td><span class="badge badge--retry badge--retry-red"><span class="dot-spinner"></span><strong>boot retry · 4/5</strong></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note"><strong>Student-facing:</strong> noop until the 3-step transaction commits (S8 Q5 atomic consistency). Persistent failure beyond retry budget surfaces via the admin UI audit log (S7 §4.3) · R5 retry policy territory.</p>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SCREEN 8 · Ambassador inbox (table)                           -->
+      <!-- ============================================================ -->
+      <section class="screen" data-screen="s8" aria-labelledby="s8-h">
+        <div class="crumbs"><span>Ambassador inbox</span></div>
+        <div class="content__head">
+          <div><h1 class="content__title" id="s8-h">Ambassador inbox · 3 waiting</h1><p class="content__sub">Unreachable triage · 2 actions (intervention or drop) · drop forwards to Matt</p></div>
+        </div>
+        <div class="toolbar">
+          <div class="toolbar__chips"><button class="chip" aria-pressed="true">All</button><button class="chip">Awaiting action</button><button class="chip">Forwarded to Matt</button></div>
+          <div class="toolbar__spacer"></div>
+          <label class="toolbar__sort"><span>Sort:</span><select><option>SLA due soon first</option><option>Chases</option><option>Student</option></select></label>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>SLA</th><th>Cause</th><th>Student</th><th>Chases</th></tr></thead>
+            <tbody>
+              <tr data-row="anna-amb" tabindex="0">
+                <td><span class="badge badge--sla-red">11h 22m left</span></td>
+                <td><span class="badge badge--cause-unreach">Unreachable</span></td>
+                <td><div class="tbl__name">Anna Patel</div><div class="tbl__meta">Cohort 04 · Team Delta</div></td>
+                <td class="num">2 / 3</td>
+              </tr>
+              <tr data-row="marcus-amb" tabindex="0">
+                <td><span class="badge badge--sla-amber">19h 12m left</span></td>
+                <td><span class="badge badge--cause-fwd">Forwarded to Matt</span></td>
+                <td><div class="tbl__name">Marcus N.</div><div class="tbl__meta">Awaiting confirm · 6h elapsed</div></td>
+                <td class="num">3 / 3</td>
+              </tr>
+              <tr data-row="oliver-amb" tabindex="0">
+                <td><span class="badge badge--sla-amber">22h 49m left</span></td>
+                <td><span class="badge badge--cause-unreach">Unreachable</span></td>
+                <td><div class="tbl__name">Oliver D.</div><div class="tbl__meta">Cohort 04 · Team Alpha</div></td>
+                <td class="num">2 / 3</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SCREEN 9 · Ambassador action panel (illustrated open)         -->
+      <!-- ============================================================ -->
+      <section class="screen" data-screen="s9" aria-labelledby="s9-h">
+        <div class="crumbs"><span>Ambassador inbox</span><span>Anna Patel · action panel</span></div>
+        <div class="content__head">
+          <div><h1 class="content__title" id="s9-h">Ambassador action panel · Anna Patel</h1><p class="content__sub">Slide-in panel open right · note field optional · 2 actions plus close</p></div>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>SLA</th><th>Cause</th><th>Student</th><th>Chases</th></tr></thead>
+            <tbody>
+              <tr style="background:var(--accent-soft);"><td><span class="badge badge--sla-red">11h 22m left</span></td><td><span class="badge badge--cause-unreach">Unreachable</span></td><td><div class="tbl__name">Anna Patel</div><div class="tbl__meta">Selected · panel open right</div></td><td class="num">2 / 3</td></tr>
+              <tr><td><span class="badge badge--sla-amber">19h 12m left</span></td><td><span class="badge badge--cause-fwd">Forwarded to Matt</span></td><td><div class="tbl__name">Marcus N.</div></td><td class="num">3 / 3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SCREEN 10 · Admin override (boot-side)                        -->
+      <!-- ============================================================ -->
+      <section class="screen" data-screen="s10" aria-labelledby="s10-h">
+        <div class="crumbs"><span>Admin override</span></div>
+        <div class="content__head">
+          <div><h1 class="content__title" id="s10-h">Admin override</h1><p class="content__sub">Edge case admin actions · inline override + audit trail · same pattern as selection-side override</p></div>
+        </div>
+
+        <p class="callout"><strong>Override options</strong> · <strong>Force route to intervention</strong>: Matt proceeds with intervention even when the ambassador cannot handle the case · <strong>Force grant extension</strong>: extra time granted after an SLA breach · <strong>Confirm skip chase</strong>: confirm the auto chase can be skipped (for example, the student has re-engaged).</p>
+
+        <div class="toolbar">
+          <div class="toolbar__chips"><button class="chip" aria-pressed="true">All</button><button class="chip">Open</button><button class="chip">Resolved</button></div>
+          <div class="toolbar__spacer"></div>
+          <span class="badge badge--admin">Operator only</span>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead>
+              <tr><th>Triggered</th><th>Student</th><th>Cause</th><th>Reason</th><th style="width: 200px;">Override</th><th>Audit</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="tbl__meta">2026-05-19 09:14</div></td>
+                <td><div class="tbl__name">Ravi M.</div><div class="tbl__meta">Cohort 04</div></td>
+                <td><span class="badge badge--cause-unreach">Unreachable</span></td>
+                <td>SLA breach 6h · ambassador unavailable</td>
+                <td>
+                  <select class="dropdown" aria-label="Admin override · Ravi M.">
+                    <option value="">Select override</option>
+                    <option value="forced_to_route_intervention">Force route to intervention</option>
+                    <option value="forced_to_grant_extension">Force grant extension</option>
+                    <option value="confirmed_skip_chase">Confirm skip chase (no action)</option>
+                  </select>
+                </td>
+                <td><div class="tbl__meta">Pending</div></td>
+              </tr>
+              <tr>
+                <td><div class="tbl__meta">2026-05-19 08:47</div></td>
+                <td><div class="tbl__name">Karim H.</div><div class="tbl__meta">Cohort 04</div></td>
+                <td><span class="badge badge--cause-unreach">Unreachable</span></td>
+                <td>Auto-boot failed 4 of 5 retries</td>
+                <td>
+                  <select class="dropdown" aria-label="Admin override · Karim H.">
+                    <option value="">Select override</option>
+                    <option>Force route to intervention</option>
+                    <option selected>Force grant extension</option>
+                    <option>Confirm skip chase (no action)</option>
+                  </select>
+                </td>
+                <td><div class="tbl__meta"><code>admin_override_at</code> 09:02 · reason: "Discord outage"</div></td>
+              </tr>
+              <tr>
+                <td><div class="tbl__meta">2026-05-18 17:25</div></td>
+                <td><div class="tbl__name">Leah S.</div><div class="tbl__meta">Cohort 04 · resolved</div></td>
+                <td><span class="badge badge--cause-diseng">Disengagement</span></td>
+                <td>No ambassador assigned · defensive surface</td>
+                <td>
+                  <select class="dropdown" aria-label="Admin override · Leah S." disabled>
+                    <option selected>Confirm skip chase (no action)</option>
+                  </select>
+                </td>
+                <td><div class="tbl__meta"><code>admin_override_at</code> 17:40 · resolved</div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note"><strong>Cross-link:</strong> Boot decision panel shows a "via admin override" indicator when the override applies; clicking it expands the audit trail.</p>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SCREEN s_intake · Stage 1 · Pool intake (merged · Step C5)     -->
+      <!-- upload + validation + demographic + download in single screen  -->
+      <!-- ============================================================ -->
+      <section class="screen" data-screen="s_intake" aria-labelledby="s_intake-h">
+        <div class="crumbs"><span>Application selection</span><span>Pool intake</span></div>
+        <div class="content__head">
+          <div>
+            <h1 class="content__title" id="s_intake-h">Pool intake</h1>
+            <p class="content__sub">Upload Luma CSV · review validation + demographic context · download CSV for Matt's offline review</p>
+          </div>
+          <div class="toolbar__chips" style="border:0; padding:0;">
+            <button class="chip" aria-pressed="true">Cohort 04 (current)</button>
+          </div>
+        </div>
+
+        <nav class="pipeline-mini" aria-label="Selection pipeline progress">
+          <button class="pipeline-mini__dot" data-go="s_intake" aria-current="true"><span class="pipeline-mini__circle"></span><span class="pipeline-mini__stage">Stage 1</span><span class="pipeline-mini__label">Pool intake</span></button>
+          <span class="pipeline-mini__arrow" aria-hidden="true">→</span>
+          <button class="pipeline-mini__dot" data-go="s_upload"><span class="pipeline-mini__circle"></span><span class="pipeline-mini__stage">Stage 2</span><span class="pipeline-mini__label">Apply Matt's decisions</span></button>
+        </nav>
+
+        <div class="cohort-context">
+          <span class="cohort-context__label">Cohort 04</span>
+          <span class="cohort-context__phase">Selecting</span>
+          <span class="cohort-context__meta">AI Summit 2026 · Aug 28 · NatWest 250 Bishopsgate · selection deadline July 21 2026</span>
+        </div>
+
+        <div class="combo-section">
+          <h3>① Upload Luma application export</h3>
+          <button class="csv-upload__dropzone" type="button">
+            <svg class="csv-upload__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 4v18M9 11l7-7 7 7M5 24v3a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-3"/></svg>
+            <p class="csv-upload__hint">Drag and drop CSV file here · or click to browse</p>
+            <p class="csv-upload__sub">Accepted: Luma application export (.csv) · max 10 MB</p>
+          </button>
+          <p class="csv-upload__sub" style="margin-top: 12px;">Last upload · <code>cohort_04_2026-05-19.csv</code> · 1 300 rows · 2026-05-19 11:15 by Matt <button class="btn btn--ghost btn--sm" style="margin-left: 8px;">Discard &amp; re-upload</button></p>
+        </div>
+
+        <div class="combo-section">
+          <h3>② Validation summary</h3>
+          <p class="sub">Hard filter rules applied automatically on upload. Failed rows are <strong>not auto-rejected</strong> — they are included in the download for Matt's manual override decision (admit / waitlist / confirm reject).</p>
+          <div class="callout">
+            <strong>Validation rules</strong>
+            <ul style="margin: 6px 0 0; padding-left: 20px; line-height: 1.6;">
+              <li>Age: applicant must be between 18 and 40</li>
+              <li>Word count: application must be at least 100 words</li>
+              <li>Date of birth: must be in a recognisable format</li>
+            </ul>
+            <p style="margin: 6px 0 0; color: var(--text-muted);">For detailed criteria, ask the dev team.</p>
+          </div>
+          <div class="metric-row">
+            <div class="metric"><p class="metric__label">Total</p><p class="metric__value">1 300</p></div>
+            <div class="metric"><p class="metric__label">Passed</p><p class="metric__value metric__value--ok">1 247</p></div>
+            <div class="metric"><p class="metric__label">Failed</p><p class="metric__value metric__value--danger">53</p></div>
+            <div class="metric"><p class="metric__label">Duplicates</p><p class="metric__value">0</p></div>
+          </div>
+          <h4 style="font-size: var(--t-sm); font-weight: 600; margin: var(--s-4) 0 var(--s-2);">Fail breakdown</h4>
+          <table class="tbl">
+            <thead><tr><th>Type</th><th>Count</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge badge--cause" style="border-color: var(--danger); color: var(--danger);">fail_age_min</span></td><td class="num">15</td><td>Below 18 (safeguarding floor)</td></tr>
+              <tr><td><span class="badge badge--cause" style="border-color: var(--danger); color: var(--danger);">fail_age_max</span></td><td class="num">8</td><td>Above 40 (target band cap)</td></tr>
+              <tr><td><span class="badge badge--cause" style="border-color: var(--danger); color: var(--danger);">fail_word_count</span></td><td class="num">27</td><td>Application below 100 words</td></tr>
+              <tr><td><span class="badge badge--cause" style="border-color: var(--danger); color: var(--danger);">flagged_dob_unparseable</span></td><td class="num">3</td><td>Date of birth could not be parsed</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="combo-section">
+          <h3>③ Demographic balance · 8 dimensions</h3>
+          <p class="sub">Aggregate counts on the 1 247-row passing pool. Sets the targets for Matt's tier and team decisions in offline review (Matt Selection Process §2-3 · Sprint 1 Debrief diversity targets line 37).</p>
+          <div class="charts">
+            <div class="chart">
+              <p class="chart__label">Gender<small>target 50/50</small></p>
+              <div class="chart__row"><span>Female</span><span class="chart__bar"><span style="width:48%"></span></span><span class="chart__num">48%</span></div>
+              <div class="chart__row"><span>Male</span><span class="chart__bar"><span style="width:50%; background: var(--ok);"></span></span><span class="chart__num">50%</span></div>
+              <div class="chart__row"><span>Non-binary</span><span class="chart__bar"><span style="width:2%"></span></span><span class="chart__num">2%</span></div>
+            </div>
+            <div class="chart">
+              <p class="chart__label">Background<small>target 50/50</small></p>
+              <div class="chart__row"><span>Lower</span><span class="chart__bar"><span style="width:52%"></span></span><span class="chart__num">52%</span></div>
+              <div class="chart__row"><span>Higher</span><span class="chart__bar"><span style="width:48%; background: var(--ok);"></span></span><span class="chart__num">48%</span></div>
+            </div>
+            <div class="chart">
+              <p class="chart__label">Ethnicity<small>broad categories</small></p>
+              <div class="chart__row"><span>White</span><span class="chart__bar"><span style="width:34%"></span></span><span class="chart__num">34%</span></div>
+              <div class="chart__row"><span>Asian</span><span class="chart__bar"><span style="width:28%"></span></span><span class="chart__num">28%</span></div>
+              <div class="chart__row"><span>Black</span><span class="chart__bar"><span style="width:18%"></span></span><span class="chart__num">18%</span></div>
+              <div class="chart__row"><span>Mixed</span><span class="chart__bar"><span style="width:9%"></span></span><span class="chart__num">9%</span></div>
+              <div class="chart__row"><span>Other</span><span class="chart__bar"><span style="width:11%"></span></span><span class="chart__num">11%</span></div>
+            </div>
+            <div class="chart">
+              <p class="chart__label">Coding level<small>1+ intermediate per team</small></p>
+              <div class="chart__row"><span>Beginner</span><span class="chart__bar"><span style="width:42%"></span></span><span class="chart__num">42%</span></div>
+              <div class="chart__row"><span>Intermediate</span><span class="chart__bar"><span style="width:38%; background: var(--ok);"></span></span><span class="chart__num">38%</span></div>
+              <div class="chart__row"><span>Advanced</span><span class="chart__bar"><span style="width:20%"></span></span><span class="chart__num">20%</span></div>
+            </div>
+            <div class="chart">
+              <p class="chart__label">Education<small>spread, no concentration</small></p>
+              <div class="chart__row"><span>A-level / equiv</span><span class="chart__bar"><span style="width:18%"></span></span><span class="chart__num">18%</span></div>
+              <div class="chart__row"><span>Currently studying</span><span class="chart__bar"><span style="width:32%"></span></span><span class="chart__num">32%</span></div>
+              <div class="chart__row"><span>Bachelors</span><span class="chart__bar"><span style="width:38%"></span></span><span class="chart__num">38%</span></div>
+              <div class="chart__row"><span>Masters / PhD</span><span class="chart__bar"><span style="width:12%"></span></span><span class="chart__num">12%</span></div>
+            </div>
+            <div class="chart">
+              <p class="chart__label">Working status<small>mix across teams</small></p>
+              <div class="chart__row"><span>Full-time</span><span class="chart__bar"><span style="width:34%"></span></span><span class="chart__num">34%</span></div>
+              <div class="chart__row"><span>Part-time</span><span class="chart__bar"><span style="width:22%"></span></span><span class="chart__num">22%</span></div>
+              <div class="chart__row"><span>Studying</span><span class="chart__bar"><span style="width:28%"></span></span><span class="chart__num">28%</span></div>
+              <div class="chart__row"><span>Self-employed</span><span class="chart__bar"><span style="width:9%"></span></span><span class="chart__num">9%</span></div>
+              <div class="chart__row"><span>Unemployed</span><span class="chart__bar"><span style="width:7%"></span></span><span class="chart__num">7%</span></div>
+            </div>
+            <div class="chart">
+              <p class="chart__label">Age band<small>5-year buckets</small></p>
+              <div class="chart__row"><span>18-22</span><span class="chart__bar"><span style="width:24%"></span></span><span class="chart__num">24%</span></div>
+              <div class="chart__row"><span>23-27</span><span class="chart__bar"><span style="width:36%"></span></span><span class="chart__num">36%</span></div>
+              <div class="chart__row"><span>28-32</span><span class="chart__bar"><span style="width:24%"></span></span><span class="chart__num">24%</span></div>
+              <div class="chart__row"><span>33-37</span><span class="chart__bar"><span style="width:11%"></span></span><span class="chart__num">11%</span></div>
+              <div class="chart__row"><span>38+</span><span class="chart__bar"><span style="width:5%"></span></span><span class="chart__num">5%</span></div>
+            </div>
+            <div class="chart">
+              <p class="chart__label">First-time attendee<small>true / false / unspecified</small></p>
+              <div class="chart__row"><span>True (first-time)</span><span class="chart__bar"><span style="width:72%; background: var(--ok);"></span></span><span class="chart__num">72%</span></div>
+              <div class="chart__row"><span>False (returning)</span><span class="chart__bar"><span style="width:24%"></span></span><span class="chart__num">24%</span></div>
+              <div class="chart__row"><span>Unspecified</span><span class="chart__bar"><span style="width:4%"></span></span><span class="chart__num">4%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="combo-section">
+          <h3>④ Download CSV for Matt's offline review</h3>
+          <p class="sub">CSV includes all 1 300 rows (1 247 passed + 53 failed for admit override) with pre-filled system data + helper buckets · Matt fills <code>tier</code> and <code>team_id</code> columns offline in Excel · then uploads at Stage 2 to commit the cohort and fire Day 0 onboarding.</p>
+          <div style="display: flex; align-items: flex-start; gap: var(--s-4); flex-wrap: wrap; padding-top: var(--s-2);">
+            <button class="btn btn--primary">⤓ Download CSV</button>
+            <p style="margin: 8px 0 0; color: var(--text-muted); font-size: var(--t-xs); flex: 1; min-width: 260px;">Default sort · <code>sign_up_timestamp</code> ascending (first-come carries weight · Sprint 1 Debrief factor 4) · Excel-friendly UTF-8 · Re-download regenerates with latest data.</p>
+          </div>
+          <details style="margin-top: var(--s-4); border-top: 1px solid var(--border); padding-top: var(--s-4);">
+            <summary style="cursor: pointer; color: var(--accent); font-size: var(--t-sm); font-weight: 500;">▸ What's in the CSV?</summary>
+            <p class="sub" style="margin: 12px 0;">Pre-filled columns come from upload + auto-validation. Helper buckets are pre-computed at download time. Blank columns are for Matt's offline decisions.</p>
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead><tr><th style="width: 160px;">Column group</th><th>Columns</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><span class="badge badge--admin">Applicant data</span></td>
+                    <td><code>sign_up_timestamp · name · email · phone · age · word_count · gender · background · ethnicity_normalised · education_level · working_status · coding_level · can_code · tech_savvy · uses_ai_tools · is_first_time_attendee · linkedin_url · application_text · filter_outcome</code> — 19 columns · system fills · read-only</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge badge--cause">Helper buckets</span></td>
+                    <td><code>tech_bucket</code> (tech-savvy / not-tech-savvy · per Sprint 1 Debrief decision line 117) · <code>word_count_bucket</code> (&lt;100 / 100–149 / 150+) · <code>age_band</code> (5-yr buckets) — 3 columns · pre-computed · speeds up Excel sort &amp; scan</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge badge--cause" style="border-color: var(--accent); color: var(--accent);">Matt fills</span></td>
+                    <td><code>tier</code> (daffos / waitlist / rejected · 3-tier per Path B · enum pending S0c <strong>Q-review-tier-granularity</strong> Matt confirm) · <code>team_id</code> (integer · 1–N · 6 per team · daffos rows only) · <code>admin_override_reason</code> (optional · for fail row admit overrides)</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p style="margin-top: 12px; color: var(--text-muted); font-size: var(--t-xs);">Final column shape pending Matt confirm (S0c <strong>Q-csv-roundtrip-format</strong> · Sprint 2 Demo Fri 23 May).</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+
+      <!-- ============================================================ -->
+      <!-- SCREEN s_upload · Stage 2 · Apply Matt's decisions             -->
+      <!-- (renamed from "Upload Matt's result" · Step C5 · 2-stage flow) -->
+      <!-- ============================================================ -->
+      <section class="screen" data-screen="s_upload" aria-labelledby="s_upload-h">
+        <div class="crumbs"><span>Application selection</span><span>Apply Matt's decisions</span></div>
+        <div class="content__head">
+          <div>
+            <h1 class="content__title" id="s_upload-h">Apply Matt's decisions</h1>
+            <p class="content__sub">Upload edited CSV · review checks in plain English · commit to cohort and fire Day 0 onboarding</p>
+          </div>
+        </div>
+
+        <nav class="pipeline-mini" aria-label="Selection pipeline progress">
+          <button class="pipeline-mini__dot" data-go="s_intake"><span class="pipeline-mini__circle"></span><span class="pipeline-mini__stage">Stage 1</span><span class="pipeline-mini__label">Pool intake</span></button>
+          <span class="pipeline-mini__arrow" aria-hidden="true">→</span>
+          <button class="pipeline-mini__dot" data-go="s_upload" aria-current="true"><span class="pipeline-mini__circle"></span><span class="pipeline-mini__stage">Stage 2</span><span class="pipeline-mini__label">Apply Matt's decisions</span></button>
+        </nav>
+
+        <div class="callout">
+          <strong>Commit to cohort</strong>
+          <p style="margin: 6px 0 0;">Validates Matt's CSV against schema + balance rules in two layers — <strong>Structural</strong> checks must all pass before commit · <strong>Balance</strong> checks are advisory (Matt judgement to proceed). Commit writes daffos rows to <code>participants</code> · assignments to <code>team_assignments</code> · fires Day 0 onboarding (S9 stage 5 cohort_active entry · invite send + chase queue start).</p>
+        </div>
+
+        <button class="csv-upload__dropzone" type="button">
+          <svg class="csv-upload__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 4v18M9 11l7-7 7 7M5 24v3a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-3"/></svg>
+          <p class="csv-upload__hint">Drag and drop Matt's edited CSV · or click to browse</p>
+          <p class="csv-upload__sub">Same format as the file downloaded at Stage 1 · UTF-8 · max 10 MB</p>
+        </button>
+
+        <div class="csv-upload__preview">
+          <div class="csv-upload__preview-head">
+            <div>
+              <h3 class="section__title">Validation preview</h3>
+              <p class="section__sub"><code>cohort_04_matt_2026-05-19.csv</code> · 1 300 rows parsed · uploaded 16:42</p>
+            </div>
+            <button class="btn btn--ghost btn--sm">Discard</button>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric"><p class="metric__label">Daffos</p><p class="metric__value metric__value--ok">120</p></div>
+            <div class="metric"><p class="metric__label">Waitlist</p><p class="metric__value metric__value--warn">43</p></div>
+            <div class="metric"><p class="metric__label">Rejected</p><p class="metric__value metric__value--danger">1 084</p></div>
+            <div class="metric"><p class="metric__label">Teams</p><p class="metric__value metric__value--accent">20</p></div>
+            <div class="metric"><p class="metric__label">Admit overrides</p><p class="metric__value metric__value--accent">3</p></div>
+          </div>
+
+          <div class="combo-section">
+            <h3>Structural checks · all must pass for commit</h3>
+            <p class="sub">0 issues · commit button enabled below</p>
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead><tr><th>What we check</th><th style="width: 90px;">Status</th><th>Detail</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>All required columns are present in the file</td>
+                    <td><span class="badge badge--cause" style="border-color: var(--ok); color: var(--ok);">pass</span></td>
+                    <td><code>tier</code> · <code>team_id</code> · <code>admin_override_reason</code> (3 Matt-filled columns) on top of the 19 system columns from the download</td>
+                  </tr>
+                  <tr>
+                    <td>Uploaded row count matches the original download</td>
+                    <td><span class="badge badge--cause" style="border-color: var(--ok); color: var(--ok);">pass</span></td>
+                    <td>1 300 rows uploaded = 1 300 rows downloaded · no rows added or dropped</td>
+                  </tr>
+                  <tr>
+                    <td><code>tier</code> values are valid choices</td>
+                    <td><span class="badge badge--cause" style="border-color: var(--ok); color: var(--ok);">pass</span></td>
+                    <td>Every <code>tier</code> cell uses one of: <code>daffos</code> · <code>waitlist</code> · <code>rejected</code> · or left blank · no typos (3-tier per Path B · Matt confirms at Sprint 2 Demo)</td>
+                  </tr>
+                  <tr>
+                    <td><code>team_id</code> is filled correctly</td>
+                    <td><span class="badge badge--cause" style="border-color: var(--ok); color: var(--ok);">pass</span></td>
+                    <td>Integer · only on daffos rows · blank on non-daffos · 120 daffos assigned to teams 1–20 · 0 non-daffos with a team_id</td>
+                  </tr>
+                  <tr>
+                    <td>Team size is within the 6-per-team limit</td>
+                    <td><span class="badge badge--cause" style="border-color: var(--ok); color: var(--ok);">pass</span></td>
+                    <td>Each <code>team_id</code> has ≤6 rows · all 20 teams at exactly 6 members</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="combo-section">
+            <h3>Balance checks · advisory · Matt judgement to proceed</h3>
+            <p class="sub">2 warnings · commit still allowed</p>
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead><tr><th>What we check</th><th style="width: 90px;">Status</th><th>Detail</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>Cohort gender balance is roughly 50/50<br><small style="color: var(--text-muted);">Sprint 1 Debrief line 37 target · checks <code>gender</code> across all daffos rows</small></td>
+                    <td><span class="badge badge--cause" style="border-color: var(--ok); color: var(--ok);">pass</span></td>
+                    <td>62 women · 58 men · 0 other (52% / 48%)</td>
+                  </tr>
+                  <tr>
+                    <td>Cohort socio-economic balance is roughly 50/50<br><small style="color: var(--text-muted);">Debrief line 37 target · checks <code>background</code> across all daffos rows</small></td>
+                    <td><span class="badge badge--cause" style="border-color: var(--ok); color: var(--ok);">pass</span></td>
+                    <td>58 working class · 62 middle class (48% / 52%)</td>
+                  </tr>
+                  <tr>
+                    <td>Each team has at least one capable coder<br><small style="color: var(--text-muted);">Matt §2-5 + Debrief line 38 · checks <code>coding_level</code> = intermediate or advanced per <code>team_id</code></small></td>
+                    <td><span class="badge badge--cause" style="border-color: oklch(60% 0.13 70); color: oklch(48% 0.14 70);">warn</span></td>
+                    <td>Team 3 has 0 intermediate+ coders · consider swapping one in</td>
+                  </tr>
+                  <tr>
+                    <td>Each team has roughly balanced gender (~3:3)<br><small style="color: var(--text-muted);">Matt §2-5 target · checks <code>gender</code> mix per <code>team_id</code></small></td>
+                    <td><span class="badge badge--cause" style="border-color: oklch(60% 0.13 70); color: oklch(48% 0.14 70);">warn</span></td>
+                    <td>Team 11 is 1 woman / 5 men · skewed from 3:3 target</td>
+                  </tr>
+                  <tr>
+                    <td>Each team has a mix of socio-economic backgrounds<br><small style="color: var(--text-muted);">Matt §2-5 · checks <code>background</code> diversity per <code>team_id</code> · avoid all-one-category</small></td>
+                    <td><span class="badge badge--cause" style="border-color: var(--ok); color: var(--ok);">pass</span></td>
+                    <td>All 20 teams have ≥2 background categories represented</td>
+                  </tr>
+                  <tr>
+                    <td>Each team has a mix of education levels<br><small style="color: var(--text-muted);">Matt §2-5 · checks <code>education_level</code> per <code>team_id</code> · avoid all-A-Level or all-Masters team</small></td>
+                    <td><span class="badge badge--cause" style="border-color: var(--ok); color: var(--ok);">pass</span></td>
+                    <td>All 20 teams have ≥2 education levels represented</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="pipeline-actions" style="justify-content: flex-end;">
+            <button class="btn btn--secondary">Cancel</button>
+            <button class="btn btn--primary">Commit to cohort + fire Day 0 onboarding</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Right description panel · 13 panels · one per screen          -->
+  <!-- ============================================================ -->
+  <button class="desc-toggle" type="button" aria-label="Open developer reference"><span class="desc-toggle__label">Dev reference &nbsp;&rsaquo;</span></button>
+  <aside class="desc" aria-label="Element description panel">
+    <button class="desc-close" type="button" aria-label="Close developer reference">&times;</button>
+    <span class="desc__dev-note">For developers</span>
+
+    <!-- Description for Screen 1 -->
+    <section class="desc-screen" data-desc="s1">
+      <div class="desc__head">
+        <h2 class="desc__title">Screen 1 · Cohort overview (operator)</h2>
+        <span class="desc__meta">Q2 · Q3</span>
+      </div>
+      <p class="desc__intro"><strong>Default landing</strong> for operator login. Sidebar nav (5 items) + cohort overview as main area · 3 stacked sections (top hero Quick Contact · at-a-glance tiles · recent activity feed). Honours Matt #1 priority (Sprint 1 Debrief line 106): contact-info before boot flow.</p>
+      <table>
+        <thead><tr><th>#</th><th>Element</th><th>Type</th><th>Trigger</th><th>Behaviour</th><th>Q-lock</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td class="desc__id">S1-side</td><td>Sidebar nav (operator)</td><td>nav</td><td>login render</td><td>5 items: Cohort overview · Boot queue · Ambassador inbox · Application selection · Admin override (last two operator-only, hidden on ambassador toggle)</td><td><span class="desc__pill desc__pill--lock">Q2</span> <span class="desc__pill">S4 §1.4</span></td><td>R5</td></tr>
+          <tr><td class="desc__id">S1-qc-in</td><td>Quick Contact search input</td><td>input</td><td>autocomplete on 3+ chars</td><td>Scope = name / email / Discord handle (cross-cohort for operator). On row click → slide-in detail panel</td><td><span class="desc__pill desc__pill--lock">Q3</span></td><td>R5</td></tr>
+          <tr><td class="desc__id">S1-qc-row</td><td>Search result row</td><td>row</td><td>autocomplete hit</td><td>5 fields: status dot · name · email + Discord · state · last-active. Click target = full row, opens detail panel</td><td><span class="desc__pill desc__pill--lock">Q3</span></td><td>R5 + G3</td></tr>
+          <tr><td class="desc__id">S1-tile</td><td>At-a-glance tile</td><td>tile</td><td>render with derived counts</td><td>4 tiles: Boot queue · Ambassador inbox · SLA due soon · Applications. Click → respective queue surface</td><td><span class="desc__pill desc__pill--lock">Q2</span></td><td>R4 + R5</td></tr>
+          <tr><td class="desc__id">S1-feed</td><td>Recent activity feed</td><td>list</td><td>render</td><td>Chronological event list (boot decisions · ambassador actions · admin override · student notifications) · row click → respective detail</td><td><span class="desc__pill desc__pill--lock">Q2</span></td><td>R5 + G3</td></tr>
+          <tr><td class="desc__id">S1-feed-tag</td><td>Event tag</td><td>badge</td><td>by event type</td><td>Boot review · Extension · Intervention · Ambassador · Boot · Override · functional labels only (S8 Q1.5 cascade applied · numbering retired)</td><td><span class="desc__pill">S8 Q1.5</span></td><td>G5</td></tr>
+          <tr><td class="desc__id">S1-toast</td><td>Undo toast</td><td>fixed bottom-centred</td><td>direct-commit action click (Grant extension · Route to intervention · Forward to Matt · tier buttons)</td><td>5s auto-dismiss · slide-up 180ms · Undo button reverts and surfaces 2.2s revert confirmation. z-toast layer · role="status" aria-live="polite" · honours prefers-reduced-motion. Recovery primitive for non-destructive direct-commit actions; Confirm boot stays modal-gated.</td><td><span class="desc__pill desc__pill--lock">Q5 + Q6 + Q8 patch</span></td><td>R5 + G5</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Ambassador variant:</strong> sidebar 3 items only · Application selection + Admin override hidden · search and tiles cohort-scoped · same layout, different data scope. See Screen 2.</p>
+    </section>
+
+    <!-- Description for Screen 2 -->
+    <section class="desc-screen" data-desc="s2" hidden>
+      <div class="desc__head">
+        <h2 class="desc__title">Screen 2 · Cohort overview (ambassador)</h2>
+        <span class="desc__meta">Q2 · S4 §1.4</span>
+      </div>
+      <p class="desc__intro"><strong>Ambassador variant.</strong> Same layout as Screen 1 with role gates applied: sidebar collapses to 3 items, search and tiles scope to active cohort only, boot queue tile annotated read-only.</p>
+      <table>
+        <thead><tr><th>#</th><th>Element</th><th>Type</th><th>Trigger</th><th>Behaviour</th><th>Q-lock</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td class="desc__id">S2-side</td><td>Sidebar nav (ambassador)</td><td>nav</td><td>login render</td><td>3 items: Cohort overview · Boot queue · Ambassador inbox. Application selection + Admin override hidden</td><td><span class="desc__pill desc__pill--lock">Q2</span> <span class="desc__pill">S4 §1.4</span></td><td>R5</td></tr>
+          <tr><td class="desc__id">S2-qc</td><td>Quick Contact (cohort-scoped)</td><td>input</td><td>3+ char autocomplete</td><td>Search scope = active cohort only · PII default full parity per [OPEN Q1-followup]</td><td><span class="desc__pill desc__pill--lock">Q3</span> <span class="desc__pill">S4 [OPEN Q1-followup]</span></td><td>R5</td></tr>
+          <tr><td class="desc__id">S2-tile-bq</td><td>Boot queue tile</td><td>tile</td><td>render</td><td>Cohort-scoped count · click → boot queue (Screen 4) opens in read-only mode</td><td><span class="desc__pill">S2 Cat 5</span></td><td>R4 + R5</td></tr>
+          <tr><td class="desc__id">S2-tile-amb</td><td>Ambassador inbox tile</td><td>tile</td><td>render</td><td>Your queue count only (assigned ambassador) · click → ambassador inbox interactive (Screen 8)</td><td><span class="desc__pill desc__pill--lock">Q6</span></td><td>R5</td></tr>
+          <tr><td class="desc__id">S2-feed</td><td>Recent activity (cohort)</td><td>list</td><td>render</td><td>Cohort-scoped events only · own actions + Matt actions on this cohort visible</td><td><span class="desc__pill">S4 §1.4</span></td><td>R5</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Description for Screen 3 (s1q) -->
+    <section class="desc-screen" data-desc="s1q" hidden>
+      <div class="desc__head">
+        <h2 class="desc__title">Screen 3 · Quick Contact detail panel</h2>
+        <span class="desc__meta">Q3 · Matt #1 priority</span>
+      </div>
+      <p class="desc__intro"><strong>Slide-in detail panel</strong> · same right-side area as Boot decision view (Screen 5) and Ambassador action (Screen 9) · only one panel visible at a time (swap behaviour). Reuse pattern is intentional: one cognitive model.</p>
+      <table>
+        <thead><tr><th>#</th><th>Element</th><th>Type</th><th>Trigger</th><th>Behaviour</th><th>Q-lock</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td class="desc__id">S3-pnl</td><td>Detail panel</td><td>panel</td><td>row click (search / queue / inbox)</td><td>Slide-in from right · ~360px · transform translateX 200ms ease-out · close = panel collapse, no other side effect</td><td><span class="desc__pill desc__pill--lock">Q3</span> <span class="desc__pill desc__pill--lock">Q4</span></td><td>R5 + G5</td></tr>
+          <tr><td class="desc__id">S3-hdr</td><td>Student header</td><td>text</td><td>panel open</td><td>Name · Team · Cohort. Pulled from participants + team_assignments</td><td><span class="desc__pill desc__pill--lock">Q3</span></td><td>G3</td></tr>
+          <tr><td class="desc__id">S3-ch</td><td>Contact channel row</td><td>row + copy button</td><td>panel open</td><td>4 rows: phone · email · Discord · LinkedIn. Copy button writes to clipboard. Priority order = phone first (Matt's "call or message" use-case)</td><td><span class="desc__pill desc__pill--lock">Q3</span></td><td>G5 (clipboard) + R5 (data)</td></tr>
+          <tr><td class="desc__id">S3-ctx</td><td>Engagement context block</td><td>kv list</td><td>panel open</td><td>State · last-active relative · chase count "0/3 sent" · counter "Ext 1 / Int 0" (Matt-only per S9 line 164 · ambassador full per [OPEN Q1-followup] default)</td><td><span class="desc__pill desc__pill--lock">Q3</span> <span class="desc__pill">S9 L164</span></td><td>R5 + G3</td></tr>
+          <tr><td class="desc__id">S3-close</td><td>Close button</td><td>button · ghost</td><td>click / Escape</td><td>Panel collapse · no other side effect. Detail panel is reference surface only, not a decision surface</td><td><span class="desc__pill desc__pill--lock">Q3</span></td><td>G5</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Description for Screen 4 -->
+    <section class="desc-screen" data-desc="s4" hidden>
+      <div class="desc__head">
+        <h2 class="desc__title">Screen 4 · Boot trigger queue</h2>
+        <span class="desc__meta">Q4 · S8 §2 Row 1</span>
+      </div>
+      <p class="desc__intro"><strong>Dense table + slide-in detail panel.</strong> SLA-sorted single queue · functional cause badge (S8 Q1.5 cascade applied · functional labels only) · counter inline. Row click target separation: row body opens Boot decision panel, phone icon opens contact panel.</p>
+      <table>
+        <thead><tr><th>#</th><th>Element</th><th>Type</th><th>Trigger</th><th>Behaviour</th><th>Q-lock</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td class="desc__id">S4-chip</td><td>Cause filter chip</td><td>chip</td><td>click toggle</td><td>3 chips: All · Unreachable · Disengagement · functional cause labels (S8 Q1.5 cascade applied)</td><td><span class="desc__pill desc__pill--lock">Q4</span></td><td>R4 (filter API) + G5</td></tr>
+          <tr><td class="desc__id">S4-sort</td><td>Sort dropdown</td><td>dropdown</td><td>change</td><td>SLA due soon first (default) · Cause · Chases · Student. Sort key drives queue query</td><td><span class="desc__pill desc__pill--lock">Q4</span> <span class="desc__pill">S8 Q1</span></td><td>R4 + R5</td></tr>
+          <tr><td class="desc__id">S4-sla</td><td>SLA badge</td><td>badge</td><td>derived from chase_events</td><td>Amber 24h · red 12h · breach 72h+ countdown text · client-derived from sla_remaining</td><td><span class="desc__pill desc__pill--lock">Q4</span> <span class="desc__pill">S8 Q1</span></td><td>R4 + G5</td></tr>
+          <tr><td class="desc__id">S4-cause</td><td>Cause badge</td><td>badge</td><td>derived from event</td><td>Functional only: Unreachable / Disengagement · numbering not surfaced (S8 Q1.5 cascade applied · umbrella wording retired)</td><td><span class="desc__pill">S8 Q1.5</span></td><td>G5</td></tr>
+          <tr><td class="desc__id">S4-row</td><td>Queue row body</td><td>row</td><td>click</td><td>Opens Boot decision panel (Screen 5). Slide-in pattern · panel swap if contact panel was open</td><td><span class="desc__pill desc__pill--lock">Q4</span></td><td>R5</td></tr>
+          <tr><td class="desc__id">S4-tel</td><td>Phone icon column</td><td>icon button</td><td>click (event.stopPropagation)</td><td>Opens Quick Contact detail panel (Screen 3) · row click target separation prevents accidental Boot decision panel</td><td><span class="desc__pill desc__pill--lock">Q4</span> <span class="desc__pill desc__pill--lock">Q3</span></td><td>R5 + G5</td></tr>
+          <tr><td class="desc__id">S4-cnt</td><td>Ext / Int counter</td><td>text</td><td>cell render</td><td>extension_grants_used / interventions_routed_used. Visible to operator + ambassador (cohort-scoped parity default · [OPEN Q1-followup])</td><td><span class="desc__pill">S8 Q2</span> <span class="desc__pill">S2 Cat 9</span></td><td>G3 + G5</td></tr>
+          <tr><td class="desc__id">S4-via</td><td>"via ambassador" indicator</td><td>pill</td><td>render when chase_events has ambassador_drop row</td><td>Click → expand ambassador note (S7 cross-link · Q6 carry)</td><td><span class="desc__pill desc__pill--lock">Q6</span></td><td>G3 + G5</td></tr>
+          <tr><td class="desc__id">S4-pg</td><td>Pagination</td><td>pager</td><td>click</td><td>Numbered prev · 1 · 2 · 3 · next · 20 rows/page · 200+ cohort scale (S8 §5.1)</td><td><span class="desc__pill">S8 §5.1</span></td><td>R4 + R5</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Description for Screen 5 -->
+    <section class="desc-screen" data-desc="s4c9" hidden>
+      <div class="desc__head">
+        <h2 class="desc__title">Screen 5 · Boot decision view · full state</h2>
+        <span class="desc__meta">Q5 · S8 §2 Row 2</span>
+      </div>
+      <p class="desc__intro"><strong>Boot decision panel slide-in.</strong> 3 buttons always visible, horizontal row · primary red `Confirm boot` modal-gated · `Grant extension` and `Route to intervention` direct commit. Counter inline shows current state against combined limit ([OPEN Q11] value provisional 2).</p>
+      <table>
+        <thead><tr><th>#</th><th>Element</th><th>Type</th><th>Trigger</th><th>Behaviour</th><th>Q-lock</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td class="desc__id">S5-pnl</td><td>Boot decision panel</td><td>panel</td><td>boot queue row body click</td><td>Slide-in right · ~360px · same area as contact + ambassador panels (swap)</td><td><span class="desc__pill desc__pill--lock">Q5</span> <span class="desc__pill">S8 §2 R2</span></td><td>R5 + G5</td></tr>
+          <tr><td class="desc__id">S5-hdr</td><td>Student header</td><td>text</td><td>panel open</td><td>Name · Team · Cohort · 24h SLA badge</td><td><span class="desc__pill desc__pill--lock">Q5</span></td><td>G3</td></tr>
+          <tr><td class="desc__id">S5-ctx</td><td>Chase context</td><td>kv list</td><td>panel open</td><td>"3/3 sent · last response 18h ago" · pulled from chase_events</td><td><span class="desc__pill desc__pill--lock">Q5</span></td><td>R4 + G3</td></tr>
+          <tr><td class="desc__id">S5-cnt</td><td>Counter inline</td><td>text · derived</td><td>panel open</td><td>"Ext {n} / Int {m} · Combined limit: {Q11}" · provisional Q11=2 · Matt-only per S9 line 164 student-facing</td><td><span class="desc__pill desc__pill--lock">Q5</span> <span class="desc__pill">S2 Cat 9</span></td><td>G3 + G5</td></tr>
+          <tr><td class="desc__id">S5-cf</td><td>Confirm boot button</td><td>button · primary red filled</td><td>click</td><td>Opens confirmation modal (Screen 6). Modal-gated · partial-state read-only = disabled with tooltip</td><td><span class="desc__pill desc__pill--lock">Q5</span> <span class="desc__pill">S8 Q2</span></td><td>R5 + G5</td></tr>
+          <tr><td class="desc__id">S5-gx</td><td>Grant extension button</td><td>button · outline</td><td>click</td><td>Direct commit: extension counter increments · extension granted DM sent to student · 48h evaluation window opens · panel auto-closes · queue refreshes</td><td><span class="desc__pill desc__pill--lock">Q5</span> <span class="desc__pill">S8 Q2</span></td><td>R4 + S5</td></tr>
+          <tr><td class="desc__id">S5-ri</td><td>Route to intervention button</td><td>button · outline</td><td>click</td><td>Direct commit: intervention counter increments · state moves to intervention_started · intervention started DM sent to student · 48h evaluation window opens · panel auto-closes · queue refreshes</td><td><span class="desc__pill desc__pill--lock">Q5</span> <span class="desc__pill">S5 §3</span></td><td>R4 + S5</td></tr>
+          <tr><td class="desc__id">S5-cls</td><td>Close button</td><td>button · ghost</td><td>click / Escape</td><td>Panel collapse · no action committed</td><td><span class="desc__pill desc__pill--lock">Q5</span></td><td>G5</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Description for Screen 5b -->
+    <section class="desc-screen" data-desc="s4cl" hidden>
+      <div class="desc__head">
+        <h2 class="desc__title">Screen 5b · Boot decision view · combined-limit reached</h2>
+        <span class="desc__meta">Q5 · disabled-but-visible variant</span>
+      </div>
+      <p class="desc__intro"><strong>Variant of Screen 5</strong> when `(ext + int) >= [OPEN Q11] value`. Two non-boot buttons stay visible but disabled (opacity 0.55, cursor not-allowed, tooltip), banner above the row makes the state legible. `Confirm boot` only path forward.</p>
+      <table>
+        <thead><tr><th>#</th><th>Element</th><th>Type</th><th>Trigger</th><th>Behaviour</th><th>Q-lock</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td class="desc__id">S5b-bn</td><td>Combined-limit banner</td><td>banner</td><td>render when limit reached</td><td>"⚠ Combined limit reached · Confirm boot only available" · amber-warn surface above buttons</td><td><span class="desc__pill desc__pill--lock">Q5</span> <span class="desc__pill">S2 Cat 9</span></td><td>G5</td></tr>
+          <tr><td class="desc__id">S5b-gx</td><td>Grant extension button · disabled</td><td>button · outline · disabled</td><td>always visible</td><td>aria-disabled true · cursor not-allowed · tooltip "Combined limit reached" · visible communicates state to Matt</td><td><span class="desc__pill desc__pill--lock">Q5</span> <span class="desc__pill">S8 Q2</span></td><td>G5</td></tr>
+          <tr><td class="desc__id">S5b-ri</td><td>Route to intervention · disabled</td><td>button · outline · disabled</td><td>always visible</td><td>Same disabled treatment as S5b-gx</td><td><span class="desc__pill desc__pill--lock">Q5</span></td><td>G5</td></tr>
+          <tr><td class="desc__id">S5b-cf</td><td>Confirm boot · active</td><td>button · primary red</td><td>click</td><td>Opens modal (Screen 6) · only active path · counter at limit</td><td><span class="desc__pill desc__pill--lock">Q5</span></td><td>R5</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Description for Screen 6 -->
+    <section class="desc-screen" data-desc="s4md" hidden>
+      <div class="desc__head">
+        <h2 class="desc__title">Screen 6 · Confirm boot modal</h2>
+        <span class="desc__meta">Q5 · S8 §2 Row 3 + stepwise list addition</span>
+      </div>
+      <p class="desc__intro"><strong>Native dialog</strong> · medium width 480px · subtle red top border · backdrop dim 50%. S8 Row 3 base text locked. S7 visual addition: 3-step downstream action list under "On confirm:" heading · Matt sees consequences before committing (mirror of "honest feedback before consequences" principle).</p>
+      <table>
+        <thead><tr><th>#</th><th>Element</th><th>Type</th><th>Trigger</th><th>Behaviour</th><th>Q-lock</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td class="desc__id">S6-md</td><td>Modal dialog</td><td>modal · native</td><td>Confirm boot click from Screen 5/5b</td><td>HTMLDialogElement.showModal() · focus trap · Escape closes · backdrop dim 50%</td><td><span class="desc__pill desc__pill--lock">Q5</span> <span class="desc__pill">S8 §2 R3</span></td><td>R5 + G5</td></tr>
+          <tr><td class="desc__id">S6-base</td><td>Base text</td><td>text · locked</td><td>render</td><td>"Are you sure? This will boot {student_name} from the cohort. This action cannot be undone." · S8 Row 3 locked exact wording · do not change</td><td><span class="desc__pill">S8 §2 R3</span></td><td>S8 owns content · G5 polish styling only</td></tr>
+          <tr><td class="desc__id">S6-steps</td><td>Stepwise list</td><td>ol</td><td>render</td><td>"On confirm:" heading + 3-line ordered list (1. Discord cohort role revoked · 2. Removal email sent to {email} · 3. Replacement queue updated). G5 owns exact wording polish</td><td><span class="desc__pill desc__pill--lock">Q5</span> <span class="desc__pill">S8 Q5</span></td><td>S7 = structure · G5 = copy</td></tr>
+          <tr><td class="desc__id">S6-cl</td><td>Cancel button</td><td>button · ghost</td><td>click / Escape</td><td>Modal close · no action committed · returns to Screen 5</td><td><span class="desc__pill desc__pill--lock">Q5</span></td><td>G5</td></tr>
+          <tr><td class="desc__id">S6-cf</td><td>Confirm boot button</td><td>button · primary red</td><td>click</td><td>Commit boot_confirmed state · auto-boot 3-step fires (S8 Q5) · modal close · partial-state badge appears in queue row (Screen 7) until all 3 steps commit</td><td><span class="desc__pill desc__pill--lock">Q5</span> <span class="desc__pill">S8 Q5</span></td><td>R4 + R5</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Description for Screen 7 -->
+    <section class="desc-screen" data-desc="s4ps" hidden>
+      <div class="desc__head">
+        <h2 class="desc__title">Screen 7 · Partial-state badge</h2>
+        <span class="desc__meta">Q5 · S8 §2 Row 4 · S8 Q5</span>
+      </div>
+      <p class="desc__intro"><strong>Post-modal in-flight surface.</strong> Auto-boot 3-step atomic per S8 Q5; student-facing noop until all 3 commit. Matt sees the row stay visible with a status badge through the retry window. Badge colour escalates amber → red as retry count climbs.</p>
+      <table>
+        <thead><tr><th>#</th><th>Element</th><th>Type</th><th>Trigger</th><th>Behaviour</th><th>Q-lock</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td class="desc__id">S7-bd</td><td>Partial-state badge</td><td>badge + spinner</td><td>auto-boot retry pending</td><td>Amber 1-2 retries · red 3+ retries · compact spinner + "boot retry · {n}/{m}" text · replaces row action target column</td><td><span class="desc__pill desc__pill--lock">Q5</span></td><td>R4 + G5</td></tr>
+          <tr><td class="desc__id">S7-row</td><td>Row state (read-only)</td><td>row</td><td>partial-state active</td><td>Row click opens Boot decision panel in read-only mode · 3 buttons all disabled with tooltip "Auto-boot in progress · retry {n}/{m}" · counter visible · Close only active</td><td><span class="desc__pill desc__pill--lock">Q5</span></td><td>R5 + G5</td></tr>
+          <tr><td class="desc__id">S7-st</td><td>Success transition</td><td>state</td><td>all 3 steps commit</td><td>Row disappears · removal_outcome DM/email fires · removed terminal state</td><td><span class="desc__pill">S5 R13</span></td><td>R4 + S5</td></tr>
+          <tr><td class="desc__id">S7-fail</td><td>Persistent failure</td><td>audit log entry</td><td>retry budget exhausted</td><td>Surfaces via admin UI audit log (S7 §4.3 referenced) · R5 retry policy territory · 1-paragraph note in working file · admin UI audit log surface Sprint 5+</td><td><span class="desc__pill">S8 Q6</span></td><td>R5 (impl) · S7 (surface ref)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Description for Screen 8 -->
+    <section class="desc-screen" data-desc="s8" hidden>
+      <div class="desc__head">
+        <h2 class="desc__title">Screen 8 · Ambassador inbox</h2>
+        <span class="desc__meta">Q6 · CRITICAL S7 own</span>
+      </div>
+      <p class="desc__intro"><strong>Critical S7-owned surface.</strong> S8 Q3 Option B locks the behaviour contract: ambassador handles unreachable cases, 2 actions (Start intervention / Forward to Matt), cannot finalise boots. S7 owns visual: 4-column table, row click → action panel, "Forwarded to Matt" state stays visible.</p>
+      <table>
+        <thead><tr><th>#</th><th>Element</th><th>Type</th><th>Trigger</th><th>Behaviour</th><th>Q-lock</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td class="desc__id">S8-chip</td><td>Filter chips</td><td>chip</td><td>click toggle</td><td>All · Awaiting action · Forwarded to Matt · sub-state filter</td><td><span class="desc__pill desc__pill--lock">Q6</span></td><td>R5 + G5</td></tr>
+          <tr><td class="desc__id">S8-row</td><td>Inbox row</td><td>row</td><td>click</td><td>Opens slide-in action panel (Screen 9). 4 columns (SLA · Cause · Student · Chases) · post-drop row stays visible with "Forwarded · awaiting confirm" badge</td><td><span class="desc__pill desc__pill--lock">Q6</span> <span class="desc__pill">S8 Q3</span></td><td>R5</td></tr>
+          <tr><td class="desc__id">S8-fwd</td><td>Forwarded badge</td><td>badge</td><td>post Forward to Matt</td><td>Row state badge "Forwarded to Matt · awaiting confirm" · row stays visible 6h elapsed indicator · row click opens read-only panel</td><td><span class="desc__pill desc__pill--lock">Q6</span></td><td>G5</td></tr>
+          <tr><td class="desc__id">S8-sla</td><td>SLA badge</td><td>badge</td><td>derived</td><td>24h symmetric with Matt · amber/red/breach colours match boot queue</td><td><span class="desc__pill">S2 Cat 8</span></td><td>R4 + G5</td></tr>
+          <tr><td class="desc__id">S8-op</td><td>Operator view</td><td>variant</td><td>operator login</td><td>Read-all-cohorts visibility · ambassador action buttons disabled with tooltip "Ambassador-only action" in panel</td><td><span class="desc__pill">S4 §1.4</span></td><td>R5</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Description for Screen 9 -->
+    <section class="desc-screen" data-desc="s9" hidden>
+      <div class="desc__head">
+        <h2 class="desc__title">Screen 9 · Ambassador action panel</h2>
+        <span class="desc__meta">Q6 · slide-in</span>
+      </div>
+      <p class="desc__intro"><strong>Slide-in action panel</strong> from ambassador inbox row click. Same right-side area as Boot decision + Quick Contact panels. Optional note field forwards context to Matt at drop. After drop, row stays in inbox with "Forwarded · awaiting confirm" badge.</p>
+      <table>
+        <thead><tr><th>#</th><th>Element</th><th>Type</th><th>Trigger</th><th>Behaviour</th><th>Q-lock</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td class="desc__id">S9-pnl</td><td>Action panel</td><td>panel</td><td>row click</td><td>Slide-in right · ~360px · swap with other panels (Q3/Q4/Q5)</td><td><span class="desc__pill desc__pill--lock">Q6</span></td><td>R5 + G5</td></tr>
+          <tr><td class="desc__id">S9-ctx</td><td>Context block</td><td>kv</td><td>panel open</td><td>Chases summary · last-active · unreachable cause context</td><td><span class="desc__pill desc__pill--lock">Q6</span></td><td>G3</td></tr>
+          <tr><td class="desc__id">S9-note</td><td>Note field</td><td>textarea · optional</td><td>panel open</td><td>Placeholder "Context for Matt at drop (optional)" · writes to chase_events.note column on Forward to Matt · cross-link surfaces "via ambassador · view note" indicator on Boot decision panel (Matt-side)</td><td><span class="desc__pill desc__pill--lock">Q6</span></td><td>R5 + S4 §1.4 row 3</td></tr>
+          <tr><td class="desc__id">S9-si</td><td>Start intervention button</td><td>button · primary</td><td>click</td><td>State moves to intervention_started · 48h evaluation window opens · intervention started DM sent to student · row disappears from inbox</td><td><span class="desc__pill desc__pill--lock">Q6</span> <span class="desc__pill">S8 Q4</span></td><td>R4 + S5</td></tr>
+          <tr><td class="desc__id">S9-ad</td><td>Forward to Matt button</td><td>button · outline darker</td><td>click</td><td>Boot review queue entry created + note content saved (chase_events.event_type='ambassador_drop') · row state badge updates to "Forwarded · awaiting confirm"</td><td><span class="desc__pill desc__pill--lock">Q6</span> <span class="desc__pill">S8 Q3</span></td><td>R4 + G3</td></tr>
+          <tr><td class="desc__id">S9-op</td><td>Operator variant</td><td>variant</td><td>operator opens panel</td><td>Read-only · action buttons disabled with tooltip "Ambassador-only action" · note read-only</td><td><span class="desc__pill">S4 §1.4</span></td><td>R5</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Description for Screen 10 -->
+    <section class="desc-screen" data-desc="s10" hidden>
+      <div class="desc__head">
+        <h2 class="desc__title">Screen 10 · Admin override (boot-side)</h2>
+        <span class="desc__meta">Q7 (a) · S11 pattern reuse</span>
+      </div>
+      <p class="desc__intro"><strong>Operator-only surface.</strong> Edge case admin actions for boot review queue. Original spec mirrored the selection-side AdminFilter inline drop-down pattern; per Step C5 restructure the selection-side override moved into the CSV roundtrip (Matt fills <code>admin_override_reason</code> + tier columns offline · validated at s_upload). s10 retains the in-app inline drop-down pattern for boot-side edge cases · one cognitive model for Matt across boot-side admin actions.</p>
+      <table>
+        <thead><tr><th>#</th><th>Element</th><th>Type</th><th>Trigger</th><th>Behaviour</th><th>Q-lock</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td class="desc__id">S10-chip</td><td>Status filter chips</td><td>chip</td><td>click</td><td>All · Open · Resolved · audit completion filter</td><td><span class="desc__pill desc__pill--lock">Q7</span></td><td>R5 + G5</td></tr>
+          <tr><td class="desc__id">S10-row</td><td>Override row</td><td>row</td><td>render</td><td>Per-row inline drop-down + audit cell. Boot-side enum (R4/R5 territory · PM provisional): forced_to_route_intervention · forced_to_grant_extension · confirmed_skip_chase · null (no override)</td><td><span class="desc__pill desc__pill--lock">Q7</span></td><td>R4/R5 finalises enum</td></tr>
+          <tr><td class="desc__id">S10-dd</td><td>Override dropdown</td><td>select</td><td>change</td><td>Write commits admin_override column + admin_override_at timestamp · optional admin_override_reason captured separately</td><td><span class="desc__pill desc__pill--lock">Q7</span> <span class="desc__pill">S11 Q8</span></td><td>R5 + G3</td></tr>
+          <tr><td class="desc__id">S10-aud</td><td>Audit cell</td><td>kv</td><td>render after override</td><td>admin_override_at timestamp + reason (if provided) · append-only audit row</td><td><span class="desc__pill desc__pill--lock">Q7</span></td><td>G3</td></tr>
+          <tr><td class="desc__id">S10-xlink</td><td>Cross-link to Boot decision</td><td>indicator</td><td>render on Boot decision panel</td><td>"via admin override" pill next to cause badge on Boot decision view (Screen 5) when override applies · click expands audit trail</td><td><span class="desc__pill desc__pill--lock">Q7</span></td><td>R5 + G5</td></tr>
+          <tr><td class="desc__id">S10-amb</td><td>Ambassador access</td><td>view gate</td><td>role check</td><td>Sidebar item hidden · entire surface inaccessible per S4 §1.4 row 5 operator-only</td><td><span class="desc__pill">S4 §1.4</span></td><td>R5 (auth)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Description for s_intake · Stage 1 · Pool intake (merged · Step C5) -->
+    <section class="desc-screen" data-desc="s_intake" hidden>
+      <div class="desc__head">
+        <h2 class="desc__title">Stage 1 · Pool intake</h2>
+        <span class="desc__meta">Step C5 · Soobin feedback · upload + validation + demographic + download merged · "commit ingest" gate removed</span>
+      </div>
+      <p class="desc__intro"><strong>2-stage flow · Stage 1 = pool intake.</strong> Single screen covers all system-side pre-Matt work: CSV upload + auto-validation (hard filters) + demographic balance preview + download CSV for offline review. "Commit ingest" gate removed — upload acts as implicit persistence (re-uploadable via Discard). Demographic visible immediately on parse, informing Matt's tier + team decisions per Matt §2-3 ("demographic read sets the targets"). Row-by-row preview dropped (1 000-scale · web override not feasible · CSV roundtrip handles all per-applicant decisions).</p>
+      <table>
+        <thead><tr><th>#</th><th>Element</th><th>Type</th><th>Trigger</th><th>Behaviour</th><th>Q-lock</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td class="desc__id">SI-1-drop</td><td>① Upload zone</td><td>file picker</td><td>drag-drop / click</td><td>Accepts .csv file · max 10 MB · invokes parse + validation via R5 endpoint. Upload = de facto persist · re-upload replaces previous. No separate "Commit ingest" gate (Step C5).</td><td><span class="desc__pill desc__pill--lock">C5</span></td><td>R5 + G5</td></tr>
+          <tr><td class="desc__id">SI-1-disc</td><td>Discard &amp; re-upload</td><td>button · ghost</td><td>click</td><td>Clears last upload state and reopens drop zone. R5 audit row appended (discarded by Matt · timestamp). Re-upload regenerates validation + demographic + download data.</td><td><span class="desc__pill desc__pill--lock">C5</span></td><td>R5 + G5</td></tr>
+          <tr><td class="desc__id">SI-2-rules</td><td>② Validation rules callout</td><td>callout</td><td>render</td><td>Age 18–40 · word count ≥100 · DOB parseable. Detailed criteria delegated to dev team docs.</td><td><span class="desc__pill desc__pill--lock">B-20</span></td><td>G5</td></tr>
+          <tr><td class="desc__id">SI-2-mt</td><td>② Validation metrics</td><td>tiles</td><td>render post-parse</td><td>4 tiles: Total · Passed · Failed · Duplicates. Live count from parsed CSV.</td><td><span class="desc__pill desc__pill--lock">C5</span></td><td>R5 + G3</td></tr>
+          <tr><td class="desc__id">SI-2-fail</td><td>② Fail breakdown table</td><td>table</td><td>render post-parse</td><td>4 fail types: fail_age_min · fail_age_max · fail_word_count · flagged_dob_unparseable. Failed rows are NOT auto-rejected · included in download for Matt admit-override decision (Step C5 clarification · CSV roundtrip single entry point).</td><td><span class="desc__pill desc__pill--lock">C5</span></td><td>R5 + G3</td></tr>
+          <tr><td class="desc__id">SI-3-charts</td><td>③ Demographic charts</td><td>chart · bar × 8</td><td>render on parse</td><td>8 dimensions: Gender (50/50 target · Sprint 1 Debrief L37) · Background (50/50 · Debrief L37) · Ethnicity (broad categories · "Other" fallback) · Coding level (≥1 intermediate+ per team · Matt §2-5 + Debrief L38) · Education spread · Working status · Age band 5-yr buckets · First-time attendee. Matt §2-3 quote: "demographic read sets the targets" · informational read for Matt's downstream decisions · no commit gate (Step C5).</td><td><span class="desc__pill">Matt §2-3</span> <span class="desc__pill">Debrief L37-38</span></td><td>R5 + G3</td></tr>
+          <tr><td class="desc__id">SI-3-eth</td><td>Ethnicity broad-category fallback</td><td>chart row</td><td>render</td><td>Per-applicant manual cleanup retired (B-12 · Soobin direction · S11 Q5 retroactive errata). Broad categories with "Other" fallback.</td><td><span class="desc__pill desc__pill--lock">B-12</span></td><td>R5 + G3</td></tr>
+          <tr><td class="desc__id">SI-4-dl</td><td>④ Download CSV button</td><td>button · primary</td><td>click</td><td>Generates filtered CSV at request time · audit logged · returns 1 300-row download (pool 1 247 + failed validation 53 for admit override). Default sort sign_up_timestamp ASC (Sprint 1 Debrief factor 4 · first-come weight). Re-download regenerates with latest data.</td><td><span class="desc__pill desc__pill--lock">Q-csv-roundtrip-format</span></td><td>R5</td></tr>
+          <tr><td class="desc__id">SI-4-help</td><td>④ "What's in the CSV?" toggle</td><td>details · disclosure</td><td>click</td><td>Collapsible · default closed. Expands to column reference table: 3 groups (Applicant data 19 col · Helper buckets 3 col · Matt fills 3 col). Compact disclosure pattern avoids cluttering the main view (Soobin feedback · column ref meaning unclear when always visible).</td><td><span class="desc__pill desc__pill--lock">C5</span></td><td>R5 + G5</td></tr>
+          <tr><td class="desc__id">SI-4-tech</td><td>tech_bucket helper column</td><td>derived column</td><td>compute at download</td><td>Pre-computed from coding_level + can_code + tech_savvy. Sprint 1 Debrief line 42 Matt agreed: "first-come first-serve into tech-savvy and non-tech-savvy buckets · surface first ~20 of each list for manual reads". Surfaces Matt's pre-existing mental model so Excel sort is one click.</td><td><span class="desc__pill">Debrief L42</span></td><td>G3</td></tr>
+          <tr><td class="desc__id">SI-4-tier</td><td>tier column (blank · Matt fills)</td><td>data column</td><td>Matt fills offline</td><td>Enum pending S0c Q-review-tier-granularity lock: Matt 4-tier (daffos / maybes / reserve / rejected) vs Path B 3-tier vs Debrief 2-tier. Validator at upload accepts active enum · Sprint 2 Demo Matt direct ask locks.</td><td><span class="desc__pill desc__pill--lock">Q-review-tier-granularity</span></td><td>R5 + G3</td></tr>
+          <tr><td class="desc__id">SI-4-team</td><td>team_id column (blank · Matt fills)</td><td>data column</td><td>Matt fills offline</td><td>Integer 1–N · 6 per team · daffos rows only · enforced at upload validation. Matt §2-5 "pairwise complementarity not currently expressible as a rule" · stays manual until Option C Sprint 5+. Final column shape pending Matt email response (Soobin direct send · Sprint 2 Demo).</td><td><span class="desc__pill">Matt §2-5</span> <span class="desc__pill desc__pill--lock">Q-csv-roundtrip-format</span></td><td>R5 + G3</td></tr>
+          <tr><td class="desc__id">SI-amb</td><td>Ambassador access</td><td>view gate</td><td>role check</td><td>Entire surface hidden · operator-only · S4 §1.4 row 5 + S11 reviewer scope (Matt + 2 recruiters · no ambassador).</td><td><span class="desc__pill">S4 §1.4</span></td><td>R5</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Description for s_upload · Stage 2 · Apply Matt's decisions (Step C5 rewrite) -->
+    <section class="desc-screen" data-desc="s_upload" hidden>
+      <div class="desc__head">
+        <h2 class="desc__title">Stage 2 · Apply Matt's decisions</h2>
+        <span class="desc__meta">Step C5 · 2-stage flow · check tables rewritten in plain English (CSV column reference)</span>
+      </div>
+      <p class="desc__intro"><strong>CSV round-trip · commit half.</strong> Validates Matt's offline edits in two layers — <strong>Structural</strong> checks must all pass before commit · <strong>Balance</strong> checks are advisory (Matt judgement to proceed). Commit writes daffos rows to participants table + team_assignments + fires Day 0 onboarding (S9 stage 5 cohort_active entry · invite send + chase queue start). Replaces in-app Stage 5 approve daffos (s13 dropped). Check wording rewritten to plain English with CSV column references (Step C5 · Soobin feedback · non-tech readers + Matt clarity).</p>
+      <table>
+        <thead><tr><th>#</th><th>Element</th><th>Type</th><th>Trigger</th><th>Behaviour</th><th>Q-lock</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td class="desc__id">SU-drop</td><td>Drop zone</td><td>file input</td><td>drag-drop / click</td><td>Accepts CSV up to 10 MB · same column shape as downloaded at Stage 1 · UTF-8. Drop triggers parse + validation preview render.</td><td><span class="desc__pill desc__pill--lock">Q-csv-roundtrip-format</span></td><td>R5 + G5</td></tr>
+          <tr><td class="desc__id">SU-summary</td><td>Outcome summary metrics</td><td>tiles</td><td>render post-parse</td><td>5 tiles: Daffos · Waitlist · Rejected · Teams · Admit overrides. Live count from parsed CSV. Tile values reflect Matt's edits before commit. Path B 3-tier applied in wireframe per Soobin direction (maybes + reserve → waitlist merge · sub-priority handled by priority_score G4 Sprint 5+) · Matt confirms or reverts at Sprint 2 Demo Fri 23 May (Q-review-tier-granularity lock).</td><td><span class="desc__pill">S11 Path B</span> <span class="desc__pill desc__pill--lock">Q-review-tier-granularity</span></td><td>R5 + G3</td></tr>
+          <tr><td class="desc__id">SU-struct</td><td>Structural checks table</td><td>table · 5 rows · plain English</td><td>render post-parse</td><td>5 rules rewritten per Step C5: all required columns present (<code>tier</code> · <code>team_id</code> · <code>admin_override_reason</code> on top of 19 system) · row count matches download · tier values valid (daffos / waitlist / rejected / blank per Path B · no typos) · team_id integer + daffos rows only · team size ≤ 6. All must pass for commit · per-rule status badge. Each row uses plain English + CSV column reference so non-tech reviewers + Matt can scan quickly.</td><td><span class="desc__pill desc__pill--lock">C5</span> <span class="desc__pill desc__pill--lock">Q-csv-roundtrip-format</span></td><td>R5 + G3</td></tr>
+          <tr><td class="desc__id">SU-balance</td><td>Balance checks table</td><td>table · 6 rows · plain English</td><td>render post-parse</td><td>6 rules rewritten per Step C5 with explicit Sprint 1 Debrief + Matt §2-5 cross-references: cohort gender ~50/50 (Debrief L37 · checks <code>gender</code>) · cohort socio-economic ~50/50 (Debrief L37 · checks <code>background</code>) · ≥1 intermediate+ coder per team (Matt §2-5 + Debrief L38 · checks <code>coding_level</code>) · team gender mix ~3:3 (Matt §2-5 · checks <code>gender</code> per team_id) · team background mix (Matt §2-5 · checks <code>background</code> per team_id) · team education mix (Matt §2-5 · checks <code>education_level</code> per team_id). Warnings allow proceed · Matt judgement.</td><td><span class="desc__pill desc__pill--lock">C5</span> <span class="desc__pill">Matt §2-5</span> <span class="desc__pill">Debrief L37-38</span></td><td>R5 + G3</td></tr>
+          <tr><td class="desc__id">SU-commit</td><td>Commit button</td><td>button · primary</td><td>click</td><td>Gated by Structural all-pass · writes daffos rows to participants table + team_assignments + fires Day 0 onboarding (S9 stage 5 exit boundary · cohort_active state · invite send + chase queue). Audit logged · idempotent via upload checksum.</td><td><span class="desc__pill">S11 Q4</span> <span class="desc__pill">S9 stage 5</span></td><td>R5 + R4</td></tr>
+          <tr><td class="desc__id">SU-cancel</td><td>Cancel button</td><td>button · secondary</td><td>click</td><td>Discards parsed upload · drop zone re-armed · no audit entry. Matt can re-upload a corrected CSV without re-downloading.</td><td><span class="desc__pill">—</span></td><td>G5</td></tr>
+          <tr><td class="desc__id">SU-amb</td><td>Ambassador access</td><td>view gate</td><td>role check</td><td>Entire surface hidden · operator-only · S4 §1.4 row 5 (commit affects cohort state · Matt-only authority).</td><td><span class="desc__pill">S4 §1.4</span></td><td>R5</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </aside>
+</div>
+
+<!-- ============================================================ -->
+<!-- Slide-in panels (Cat 9 · Quick Contact · Ambassador action)   -->
+<!-- ============================================================ -->
+<div class="slidepanel-backdrop" id="backdrop"></div>
+
+<!-- Cat 9 panel (full state) -->
+<aside class="slidepanel" id="panel-cat9" data-open="false" aria-label="Boot decision panel" aria-hidden="true">
+  <div class="slidepanel__head">
+    <div><h3 class="slidepanel__title">Jamie Lin · Boot decision</h3><p class="slidepanel__sub">Cohort 04 · Team Echo · 12h 18m SLA</p></div>
+    <button class="slidepanel__close" data-close-panel aria-label="Close panel"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+  </div>
+  <div class="slidepanel__body">
+    <div class="context-block">
+      <h4 class="context-block__title">Chase context</h4>
+      <dl class="kvlist">
+        <dt>Chases sent</dt><dd>3 / 3 · last response 18h ago</dd>
+        <dt>Cause</dt><dd>Disengagement</dd>
+        <dt>Discord activity</dt><dd>Last seen 31h ago</dd>
+        <dt>Ambassador note</dt><dd id="cat9AmbNote" class="audit-meta">None</dd>
+      </dl>
+    </div>
+    <div class="counter-inline">Ext <strong>0</strong> / Int <strong>0</strong> · Combined limit: <strong>2</strong></div>
+    <div class="btnrow">
+      <button class="btn btn--primary-danger" id="openConfirmModal">Confirm boot</button>
+      <button class="btn btn--secondary">Grant extension</button>
+      <button class="btn btn--secondary">Route to intervention</button>
+    </div>
+  </div>
+  <div class="slidepanel__foot">
+    <button class="btn btn--ghost" data-close-panel>Close</button>
+  </div>
+</aside>
+
+<!-- Cat 9 panel · combined-limit reached variant -->
+<aside class="slidepanel" id="panel-cat9-limit" data-open="false" aria-label="Boot decision panel · combined limit" aria-hidden="true">
+  <div class="slidepanel__head">
+    <div><h3 class="slidepanel__title">Leah S. · Boot decision</h3><p class="slidepanel__sub">Cohort 04 · Team Gamma · 21h 47m SLA</p></div>
+    <button class="slidepanel__close" data-close-panel aria-label="Close panel"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+  </div>
+  <div class="slidepanel__body">
+    <div class="context-block">
+      <h4 class="context-block__title">Chase context</h4>
+      <dl class="kvlist">
+        <dt>Chases sent</dt><dd>3 / 3 · last response 9h ago</dd>
+        <dt>Cause</dt><dd>Disengagement</dd>
+        <dt>Discord activity</dt><dd>Last seen 26h ago</dd>
+      </dl>
+    </div>
+    <div class="counter-inline">Ext <strong>2</strong> / Int <strong>0</strong> · Combined limit: <strong>2</strong></div>
+    <div class="banner">
+      <svg class="banner__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1l7 13H1z"/><path d="M8 6v4M8 12v0.5"/></svg>
+      Combined limit reached · Confirm boot only available
+    </div>
+    <div class="btnrow">
+      <button class="btn btn--primary-danger" data-open="modal">Confirm boot</button>
+      <button class="btn btn--secondary" aria-disabled="true" disabled data-tip="Combined limit reached">Grant extension</button>
+      <button class="btn btn--secondary" aria-disabled="true" disabled data-tip="Combined limit reached">Route to intervention</button>
+    </div>
+  </div>
+  <div class="slidepanel__foot">
+    <button class="btn btn--ghost" data-close-panel>Close</button>
+  </div>
+</aside>
+
+<!-- Cat 9 panel · partial-state read-only variant -->
+<aside class="slidepanel" id="panel-cat9-ps" data-open="false" aria-label="Boot decision panel · partial-state read-only" aria-hidden="true">
+  <div class="slidepanel__head">
+    <div><h3 class="slidepanel__title">Sofie B. · Boot decision</h3><p class="slidepanel__sub">Cohort 04 · Team Iota · auto-boot in progress</p></div>
+    <button class="slidepanel__close" data-close-panel aria-label="Close panel"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+  </div>
+  <div class="slidepanel__body">
+    <div class="banner banner--ro"><svg class="banner__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>Auto-boot in progress · retry 2/5</div>
+    <div class="context-block">
+      <h4 class="context-block__title">Chase context</h4>
+      <dl class="kvlist">
+        <dt>Chases sent</dt><dd>3 / 3 · last response 28h ago</dd>
+        <dt>Cause</dt><dd>Disengagement</dd>
+        <dt>Boot triggered</dt><dd>2026-05-19 13:14</dd>
+      </dl>
+    </div>
+    <div class="counter-inline">Ext <strong>1</strong> / Int <strong>1</strong> · Combined limit: <strong>2</strong></div>
+    <div class="btnrow">
+      <button class="btn btn--primary-danger" aria-disabled="true" disabled data-tip="Auto-boot in progress · retry 2/5">Confirm boot</button>
+      <button class="btn btn--secondary" aria-disabled="true" disabled data-tip="Auto-boot in progress">Grant extension</button>
+      <button class="btn btn--secondary" aria-disabled="true" disabled data-tip="Auto-boot in progress">Route to intervention</button>
+    </div>
+  </div>
+  <div class="slidepanel__foot">
+    <button class="btn btn--ghost" data-close-panel>Close</button>
+  </div>
+</aside>
+
+<!-- Quick Contact panel -->
+<aside class="slidepanel" id="panel-contact" data-open="false" aria-label="Contact detail panel" aria-hidden="true">
+  <div class="slidepanel__head">
+    <div><h3 class="slidepanel__title" id="contactName">Sarah Kim</h3><p class="slidepanel__sub" id="contactMeta">Cohort 04 · Team Alpha</p></div>
+    <button class="slidepanel__close" data-close-panel aria-label="Close panel"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+  </div>
+  <div class="slidepanel__body">
+    <div class="context-block">
+      <h4 class="context-block__title">Contact channels</h4>
+      <div class="contactblock">
+        <div class="contactrow"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h4l1 3-2 1a8 8 0 0 0 3 3l1-2 3 1v4a1 1 0 0 1-1 1A11 11 0 0 1 2 4a1 1 0 0 1 1-1Z"/></svg><span class="contactrow__val" id="contactPhone">+44 7700 900123</span><button class="contactrow__copy">Copy</button></div>
+        <div class="contactrow"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10"/><path d="M2 3l6 5 6-5"/></svg><span class="contactrow__val" id="contactEmail">sarah.kim@gmail.com</span><button class="contactrow__copy">Copy</button></div>
+        <div class="contactrow"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5" cy="6" r="1.5"/><circle cx="11" cy="6" r="1.5"/><path d="M3 11c1 1 3 2 5 2s4-1 5-2"/></svg><span class="contactrow__val" id="contactDiscord">@sarahk</span><button class="contactrow__copy">Copy</button></div>
+        <div class="contactrow"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12"/><path d="M5 7v4M5 5v0.5M8 11V7M11 11V9a2 2 0 0 0-3 0"/></svg><span class="contactrow__val">linkedin.com/in/sarah-kim-dev</span><button class="contactrow__copy">Open</button></div>
+      </div>
+    </div>
+    <div class="context-block">
+      <h4 class="context-block__title">Engagement context</h4>
+      <dl class="kvlist">
+        <dt>State</dt><dd>Active</dd>
+        <dt>Last active</dt><dd>2h ago</dd>
+        <dt>Chases</dt><dd>0 / 3 sent</dd>
+        <dt>Counter</dt><dd>Ext 0 / Int 0 · Combined limit 2</dd>
+        <dt>Cohort joined</dt><dd>2026-04-22</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="slidepanel__foot">
+    <button class="btn btn--ghost" data-close-panel>Close</button>
+  </div>
+</aside>
+
+<!-- Ambassador action panel -->
+<aside class="slidepanel" id="panel-amb" data-open="false" aria-label="Ambassador action panel" aria-hidden="true">
+  <div class="slidepanel__head">
+    <div><h3 class="slidepanel__title">Anna Patel</h3><p class="slidepanel__sub">Cohort 04 · Team Delta · 11h 22m SLA</p></div>
+    <button class="slidepanel__close" data-close-panel aria-label="Close panel"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+  </div>
+  <div class="slidepanel__body">
+    <div class="context-block">
+      <h4 class="context-block__title">Context</h4>
+      <dl class="kvlist">
+        <dt>Chases sent</dt><dd>2 / 3 · last response 21h ago</dd>
+        <dt>Cause</dt><dd>Unreachable</dd>
+        <dt>Discord activity</dt><dd>Last seen 36h ago</dd>
+      </dl>
+    </div>
+    <div class="fieldgrp">
+      <label class="fieldgrp__label" for="ambNote">Note for Matt (optional)</label>
+      <textarea id="ambNote" placeholder="Context for Matt at drop (optional)"></textarea>
+      <p class="fieldgrp__hint">Saved on Forward to Matt · surfaces on Matt's Boot decision panel as "via ambassador · view note".</p>
+    </div>
+    <div class="btnrow">
+      <button class="btn btn--primary">Start intervention</button>
+      <button class="btn btn--secondary">Forward to Matt</button>
+    </div>
+  </div>
+  <div class="slidepanel__foot">
+    <button class="btn btn--ghost" data-close-panel>Close</button>
+  </div>
+</aside>
+
+<!-- ============================================================ -->
+<!-- Toast (undo for non-destructive direct-commit actions)        -->
+<!-- ============================================================ -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="toast__msg" id="toastMsg"></span>
+  <button class="toast__undo" id="toastUndo">Undo</button>
+</div>
+
+<!-- ============================================================ -->
+<!-- Confirm boot modal (native dialog)                            -->
+<!-- ============================================================ -->
+<dialog class="modal" id="confirmModal" aria-labelledby="cm-title">
+  <div class="modal__body">
+    <h2 class="modal__title" id="cm-title">Confirm boot</h2>
+    <p class="modal__lead">Are you sure? This will boot <strong>Jamie Lin</strong> from the cohort. This action cannot be undone.</p>
+    <p class="modal__steps-head">On confirm:</p>
+    <ol class="modal__steps">
+      <li>Discord cohort role revoked</li>
+      <li>Removal email sent to <code>jamie.lin@protonmail.com</code></li>
+      <li>Replacement queue updated</li>
+    </ol>
+  </div>
+  <div class="modal__foot">
+    <button class="btn btn--ghost" id="cm-cancel">Cancel</button>
+    <button class="btn btn--primary-danger" id="cm-confirm">Confirm boot</button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  // ----- Desc drawer toggle -----
+  const workspaceEl = document.querySelector('.workspace');
+  const descToggleBtn = document.querySelector('.desc-toggle');
+  const descCloseBtn = document.querySelector('.desc-close');
+  const isEmbed = new URLSearchParams(window.location.search).has('embed');
+  if (workspaceEl && !isEmbed) workspaceEl.classList.add('desc-open');
+  if (descToggleBtn) descToggleBtn.addEventListener('click', () => workspaceEl.classList.add('desc-open'));
+  if (descCloseBtn) descCloseBtn.addEventListener('click', () => workspaceEl.classList.remove('desc-open'));
+
+  // ----- Screen switching -----
+  const screens = document.querySelectorAll('.screen');
+  const descs = document.querySelectorAll('.desc-screen');
+  const switcherBtns = document.querySelectorAll('.switcher__btn');
+  const sideBtns = document.querySelectorAll('#sidenav .sidebar__item');
+
+  const SIDE_MAP = { s1: 's1', s2: 's1', s1q: 's1', s4: 's4', s4c9: 's4', s4cl: 's4', s4md: 's4', s4ps: 's4', s8: 's8', s9: 's8', s10: 's10', s_intake: 's_intake', s_upload: 's_intake' };
+  const PANEL_FOR_SCREEN = { s1q: 'panel-contact', s4c9: 'panel-cat9', s4cl: 'panel-cat9-limit', s4ps: 'panel-cat9-ps', s9: 'panel-amb' };
+  const MODAL_FOR_SCREEN = { s4md: 'confirmModal' };
+
+  function go(screenId) {
+    // Toggle screen visibility
+    screens.forEach(s => s.setAttribute('aria-current', s.dataset.screen === screenId ? 'true' : 'false'));
+    screens.forEach(s => { if (s.dataset.screen === screenId) s.style.display = 'block'; else s.style.display = 'none'; });
+    // Hide all desc panels except matching
+    descs.forEach(d => { d.hidden = d.dataset.desc !== screenId; });
+    // Switcher state
+    switcherBtns.forEach(b => b.setAttribute('aria-current', b.dataset.go === screenId ? 'true' : 'false'));
+    // Sidebar state (collapsed mapping)
+    const sideKey = SIDE_MAP[screenId] || screenId;
+    sideBtns.forEach(b => b.setAttribute('aria-current', b.dataset.go === sideKey ? 'true' : 'false'));
+
+    // Close any open panel + modal first
+    closeAllPanels();
+    closeModal();
+
+    // Open matching panel (illustrated state for prototype walkthrough)
+    const panelId = PANEL_FOR_SCREEN[screenId];
+    if (panelId) openPanel(panelId);
+    const modalId = MODAL_FOR_SCREEN[screenId];
+    if (modalId) document.getElementById(modalId).showModal();
+  }
+
+  document.querySelectorAll('[data-go]').forEach(el => {
+    el.addEventListener('click', e => {
+      const target = el.dataset.go;
+      if (target) go(target);
+    });
+  });
+
+  // ----- Role toggle -----
+  const workspace = document.querySelector('.workspace');
+  document.querySelectorAll('input[name="role"]').forEach(r => {
+    r.addEventListener('change', e => {
+      const role = e.target.value;
+      workspace.setAttribute('data-active-role', role);
+      // Update sidebar user block
+      document.getElementById('userAvatar').textContent = role === 'operator' ? 'M' : 'P';
+      document.getElementById('userName').textContent = role === 'operator' ? 'Matt' : 'Priya R.';
+      document.getElementById('userRole').textContent = role === 'operator' ? 'Operator' : 'Ambassador · Cohort 04';
+      // Toggle sidebar items
+      document.querySelectorAll('[data-role-show="operator"]').forEach(el => el.style.display = role === 'operator' ? '' : 'none');
+      document.querySelectorAll('[data-role-show="ambassador"]').forEach(el => el.style.display = role === 'ambassador' ? '' : 'none');
+      // If ambassador on admin override / applications inbox, redirect to cohort overview
+      const active = document.querySelector('.screen[aria-current="true"]');
+      if (role === 'ambassador' && active && ['s10','s_intake','s_upload'].includes(active.dataset.screen)) {
+        go('s2');
+      }
+      if (role === 'ambassador' && active && active.dataset.screen === 's1') go('s2');
+      if (role === 'operator' && active && active.dataset.screen === 's2') go('s1');
+      applyRoleAwareButtons();
+    });
+  });
+
+  // ----- Slide-in panels -----
+  const backdrop = document.getElementById('backdrop');
+  function openPanel(id) {
+    const panel = document.getElementById(id);
+    if (!panel) return;
+    closeAllPanels();
+    panel.dataset.open = 'true';
+    panel.setAttribute('aria-hidden', 'false');
+    backdrop.dataset.open = 'true';
+    applyRoleAwareButtons();
+  }
+  function closeAllPanels() {
+    document.querySelectorAll('.slidepanel').forEach(p => { p.dataset.open = 'false'; p.setAttribute('aria-hidden', 'true'); });
+    backdrop.dataset.open = 'false';
+    // B-04: if closing from s1q (Quick Contact selected) · return to s1 so search is reusable
+    const active = document.querySelector('.screen[aria-current="true"]');
+    if (active && active.dataset.screen === 's1q') go('s1');
+  }
+  function applyRoleAwareButtons() {
+    const role = workspace.dataset.activeRole;
+    // Boot decision panels · ambassador disables all 3 buttons with Matt-only tooltip
+    document.querySelectorAll('#panel-cat9 .btnrow .btn, #panel-cat9-limit .btnrow .btn').forEach(btn => {
+      const txt = btn.textContent.trim();
+      const inLimitPanel = btn.closest('#panel-cat9-limit');
+      const isLimitDisabled = inLimitPanel && (txt === 'Grant extension' || txt === 'Route to intervention');
+      if (role === 'ambassador') {
+        btn.setAttribute('aria-disabled', 'true');
+        btn.setAttribute('disabled', '');
+        btn.setAttribute('data-tip', 'Matt confirms every boot');
+      } else if (isLimitDisabled) {
+        btn.setAttribute('aria-disabled', 'true');
+        btn.setAttribute('disabled', '');
+        btn.setAttribute('data-tip', 'Combined limit reached');
+      } else {
+        btn.removeAttribute('aria-disabled');
+        btn.removeAttribute('disabled');
+        btn.removeAttribute('data-tip');
+      }
+    });
+    // Ambassador action panel · operator disables both buttons + locks note
+    document.querySelectorAll('#panel-amb .btnrow .btn').forEach(btn => {
+      if (role === 'operator') {
+        btn.setAttribute('aria-disabled', 'true');
+        btn.setAttribute('disabled', '');
+        btn.setAttribute('data-tip', 'Ambassador-only action');
+      } else {
+        btn.removeAttribute('aria-disabled');
+        btn.removeAttribute('disabled');
+        btn.removeAttribute('data-tip');
+      }
+    });
+    const noteField = document.getElementById('ambNote');
+    if (noteField) {
+      if (role === 'operator') noteField.setAttribute('readonly', '');
+      else noteField.removeAttribute('readonly');
+    }
+  }
+  document.querySelectorAll('[data-close-panel]').forEach(b => b.addEventListener('click', closeAllPanels));
+  backdrop.addEventListener('click', () => { closeAllPanels(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllPanels(); });
+
+  // ----- Quick Contact search interactions -----
+  const qc = document.getElementById('qcInput');
+  const qcr = document.getElementById('qcResults');
+  if (qc) {
+    qc.addEventListener('input', e => {
+      qcr.hidden = e.target.value.trim().length < 3;
+    });
+    qc.addEventListener('focus', e => { if (e.target.value.trim().length >= 3) qcr.hidden = false; });
+    qc.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !qcr.hidden) {
+        e.preventDefault();
+        qcr.querySelector('.search__row')?.focus();
+      }
+    });
+  }
+  document.querySelectorAll('[data-quick]').forEach(r => {
+    r.addEventListener('click', () => { go('s1q'); });
+  });
+
+  // ----- Boot queue row → Boot decision panel; phone icon → contact panel -----
+  function updateCat9AmbassadorNote(rowId) {
+    const noteEl = document.getElementById('cat9AmbNote');
+    if (!noteEl) return;
+    if (rowId === 'marcus') {
+      noteEl.classList.remove('audit-meta');
+      noteEl.textContent = '"Forwarded by Priya R. · Marcus mentioned overwhelm with full-time work and asked to step out of the cohort. Suggest tone-down approach when Matt reaches out."';
+    } else {
+      noteEl.classList.add('audit-meta');
+      noteEl.textContent = 'None';
+    }
+  }
+  document.querySelectorAll('[data-row]').forEach(row => {
+    row.addEventListener('click', e => {
+      // Bypass if click on action button
+      if (e.target.closest('.iconbtn') || e.target.closest('[data-contact]')) return;
+      const id = row.dataset.row;
+      if (id === 'sofie' || id === 'karim') { openPanel('panel-cat9-ps'); }
+      else if (id === 'leah') { openPanel('panel-cat9-limit'); }
+      else if (id === 'anna-amb' || id === 'marcus-amb' || id === 'oliver-amb') { openPanel('panel-amb'); }
+      else { updateCat9AmbassadorNote(id); openPanel('panel-cat9'); }
+    });
+  });
+
+  document.querySelectorAll('[data-contact]').forEach(b => {
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      openPanel('panel-contact');
+    });
+  });
+
+  // ----- Confirm boot modal -----
+  const modal = document.getElementById('confirmModal');
+  document.getElementById('openConfirmModal')?.addEventListener('click', () => modal.showModal());
+  document.querySelectorAll('[data-open="modal"]').forEach(b => b.addEventListener('click', () => modal.showModal()));
+  document.getElementById('cm-cancel').addEventListener('click', () => modal.close());
+  document.getElementById('cm-confirm').addEventListener('click', () => { modal.close(); closeAllPanels(); go('s4ps'); });
+  function closeModal() { if (modal.open) modal.close(); }
+
+  // ----- Keyboard nav on tables (Arrow up/down between rows) -----
+  document.querySelectorAll('.tbl tbody').forEach(tbody => {
+    tbody.addEventListener('keydown', e => {
+      if (!['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) return;
+      const rows = [...tbody.querySelectorAll('tr[tabindex]')];
+      const idx = rows.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' && idx >= 0 && idx < rows.length - 1) { e.preventDefault(); rows[idx + 1].focus(); }
+      if (e.key === 'ArrowUp' && idx > 0) { e.preventDefault(); rows[idx - 1].focus(); }
+      if (e.key === 'Enter' && idx >= 0) { e.preventDefault(); rows[idx].click(); }
+    });
+  });
+
+  // ----- Toast (undo for non-destructive direct-commit actions) -----
+  let toastTimer;
+  function showToast(msg, undoMsg) {
+    const t = document.getElementById('toast');
+    const m = document.getElementById('toastMsg');
+    const u = document.getElementById('toastUndo');
+    m.textContent = msg;
+    u.style.display = '';
+    t.dataset.show = 'true';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.dataset.show = 'false'; }, 5000);
+    u.onclick = () => {
+      clearTimeout(toastTimer);
+      m.textContent = undoMsg || 'Reverted.';
+      u.style.display = 'none';
+      t.dataset.show = 'true';
+      toastTimer = setTimeout(() => { t.dataset.show = 'false'; }, 2200);
+    };
+  }
+
+  // Bind toast to non-destructive direct-commit panel actions
+  function bindToastActions() {
+    const cat9 = document.getElementById('panel-cat9');
+    cat9?.querySelectorAll('.btn--secondary').forEach(btn => {
+      const txt = btn.textContent.trim();
+      if (txt === 'Grant extension') btn.addEventListener('click', () => { closeAllPanels(); showToast('Extension granted to Jamie Lin. Counter 1 / 0 of 2.', 'Extension reverted.'); });
+      else if (txt === 'Route to intervention') btn.addEventListener('click', () => { closeAllPanels(); showToast('Routed Jamie Lin to intervention. Counter 0 / 1 of 2.', 'Routing reverted.'); });
+    });
+    const amb = document.getElementById('panel-amb');
+    amb?.querySelectorAll('.btn').forEach(btn => {
+      const txt = btn.textContent.trim();
+      if (txt === 'Start intervention') btn.addEventListener('click', () => { closeAllPanels(); showToast('Started intervention for Anna Patel. 48h evaluation window opened.', 'Intervention reverted.'); });
+      else if (txt === 'Forward to Matt') btn.addEventListener('click', () => { closeAllPanels(); showToast('Forwarded Anna Patel to Matt. Awaiting confirm.', 'Forward reverted.'); });
+    });
+  }
+  bindToastActions();
+
+  // ----- B-07 · Filter chip click toggle (visual only · actual filtering = R5) -----
+  document.querySelectorAll('.toolbar__chips').forEach(group => {
+    group.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        group.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+        chip.setAttribute('aria-pressed', 'true');
+      });
+    });
+  });
+
+  // ----- B-08 · Sort dropdown visual indicator (label flash · actual sort = R5) -----
+  document.querySelectorAll('.toolbar__sort select').forEach(sel => {
+    sel.addEventListener('change', () => {
+      const label = sel.closest('.toolbar__sort');
+      if (!label) return;
+      label.style.background = 'var(--accent-soft)';
+      label.style.color = 'var(--accent)';
+      setTimeout(() => { label.style.background = ''; label.style.color = ''; }, 600);
+    });
+  });
+
+  // ----- B-38 · Override dropdown per-row save indicator -----
+  document.querySelectorAll('select.dropdown').forEach(sel => {
+    sel.addEventListener('change', () => {
+      const row = sel.closest('tr');
+      if (!row) return;
+      const auditCell = row.querySelector('td:last-child .tbl__meta');
+      if (auditCell) {
+        const prev = auditCell.innerHTML;
+        auditCell.innerHTML = '<span style="color: var(--ok); font-weight: 500;">✓ Saved · just now</span>';
+        setTimeout(() => { auditCell.innerHTML = prev; }, 2500);
+      }
+      row.style.background = 'var(--ok-bg)';
+      setTimeout(() => { row.style.background = ''; }, 800);
+    });
+  });
+
+  // Initial screen
+  go('s1');
+})();
+</script>
+
+</body>
+</html>

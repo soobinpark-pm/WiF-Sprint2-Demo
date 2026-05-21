@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sprint 2 Demo · Work in Fintech AI Summit 2026 · 23 May 2026</title>
+<style>
+:root {
+  /* Color · inherited from S7 wireframe · OKLCH cool-grey hue 245 · single blue accent */
+  --bg: oklch(99% 0.002 245);
+  --surface: oklch(100% 0 0);
+  --panel-bg: oklch(98% 0.003 245);
+  --soft: oklch(96.5% 0.005 245);
+  --border: oklch(91% 0.006 245);
+  --border-strong: oklch(83% 0.008 245);
+  --text: oklch(22% 0.01 245);
+  --text-muted: oklch(48% 0.012 245);
+  --text-subtle: oklch(62% 0.01 245);
+  --accent: oklch(48% 0.14 245);
+  --accent-hover: oklch(42% 0.15 245);
+  --accent-soft: oklch(95% 0.025 245);
+  --warn: oklch(72% 0.14 70);
+  --warn-bg: oklch(96% 0.04 75);
+  --danger: oklch(56% 0.20 27);
+  --danger-bg: oklch(95% 0.03 27);
+  --ok: oklch(58% 0.13 152);
+  --ok-bg: oklch(95% 0.04 152);
+  --info-bg: oklch(96% 0.022 230);
+
+  /* Space · 4pt */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+  /* Radius */
+  --r-1: 4px; --r-2: 6px; --r-3: 8px; --r-4: 12px;
+
+  /* Type */
+  --t-xs: 0.75rem; --t-sm: 0.8125rem; --t-base: 0.875rem; --t-md: 0.9375rem; --t-lg: 1.0625rem; --t-xl: 1.25rem; --t-2xl: 1.625rem; --t-3xl: 2.25rem; --t-4xl: 3rem;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; font-size: var(--t-base); line-height: 1.5; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; overflow: hidden; height: 100vh; }
+button { font: inherit; cursor: pointer; border: none; background: transparent; color: inherit; }
+
+/* === Deck shell === */
+.deck { position: fixed; inset: 0; }
+.slide { position: absolute; inset: 0; padding: 5vh 6vw 14vh; display: none; flex-direction: column; overflow-y: auto; scroll-padding-bottom: 14vh; }
+.slide.is-active { display: flex; }
+
+/* === Slide chrome === */
+.slide__meta { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-xs); color: var(--text-subtle); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: var(--s-4); }
+.slide__meta-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--border-strong); }
+.slide__title { font-size: var(--t-3xl); font-weight: 600; letter-spacing: -0.02em; margin: 0 0 var(--s-2); line-height: 1.15; }
+.slide__lede { font-size: var(--t-lg); color: var(--text-muted); margin: 0 0 var(--s-6); max-width: 90ch; line-height: 1.5; }
+
+/* === Bottom nav === */
+.nav { position: fixed; left: 0; right: 0; bottom: 0; padding: var(--s-3) var(--s-5); background: var(--surface); border-top: 1px solid var(--border); display: flex; align-items: center; gap: var(--s-4); z-index: 100; }
+.nav__btn { padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--r-1); background: var(--surface); color: var(--text-muted); font-size: var(--t-sm); transition: background 150ms, color 150ms; }
+.nav__btn:hover { background: var(--accent-soft); color: var(--accent); }
+.nav__btn:disabled { opacity: 0.35; cursor: default; }
+.nav__counter { font-size: var(--t-xs); color: var(--text-subtle); font-variant-numeric: tabular-nums; min-width: 60px; }
+.nav__dots { display: flex; gap: var(--s-1); flex-wrap: wrap; }
+.nav__dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface); cursor: pointer; padding: 0; transition: background 150ms, border-color 150ms; }
+.nav__dot:hover { border-color: var(--accent); }
+.nav__dot.is-current { background: var(--accent); border-color: var(--accent); }
+.nav__title { margin-left: auto; font-size: var(--t-xs); color: var(--text-subtle); }
+
+/* === Slide: title === */
+.slide--cover { justify-content: center; padding: 8vh 10vw; }
+.cover__sprint { font-size: var(--t-sm); color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; margin-bottom: var(--s-4); }
+.cover__h1 { font-size: var(--t-4xl); font-weight: 600; letter-spacing: -0.025em; margin: 0 0 var(--s-3); line-height: 1.05; }
+.cover__event { font-size: var(--t-xl); color: var(--text-muted); margin: 0 0 var(--s-6); font-weight: 400; }
+.cover__meta { display: flex; gap: var(--s-5); font-size: var(--t-sm); color: var(--text-subtle); align-items: center; }
+.cover__meta-item { display: flex; flex-direction: column; gap: 2px; }
+.cover__meta-label { font-size: var(--t-sm); text-transform: uppercase; letter-spacing: 0.08em; }
+.cover__meta-value { color: var(--text); font-size: var(--t-md); }
+
+/* === Slide: agenda === */
+.agenda { display: flex; flex-direction: column; gap: var(--s-3); margin-top: var(--s-4); max-width: 800px; }
+.agenda__row { display: grid; grid-template-columns: 56px 1fr; gap: var(--s-4); padding: var(--s-4) var(--s-5); border: 1px solid var(--border); border-radius: var(--r-3); background: var(--surface); align-items: center; transition: border-color 150ms; }
+.agenda__row:hover { border-color: var(--border-strong); }
+.agenda__num { font-size: var(--t-lg); font-weight: 600; color: var(--accent); }
+.agenda__label { display: flex; flex-direction: column; gap: 2px; }
+.agenda__label-main { font-size: var(--t-lg); font-weight: 500; }
+.agenda__label-sub { font-size: var(--t-base); color: var(--text-muted); }
+
+/* === Slide: locked table === */
+.lock-grid { display: grid; grid-template-columns: 1fr 1.2fr 140px; gap: 0; max-width: 1100px; border: 1px solid var(--border); border-radius: var(--r-3); overflow-y: auto; overflow-x: hidden; background: var(--surface); margin-top: var(--s-3); max-height: calc(100vh - 280px); min-height: 0; }
+.lock-grid__head > div { position: sticky; top: 0; z-index: 1; }
+.lock-grid__head { display: contents; }
+.lock-grid__head > div { background: var(--soft); padding: var(--s-3) var(--s-4); font-size: var(--t-sm); font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid var(--border); }
+.lock-grid__row { display: contents; }
+.lock-grid__row > div { padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--border); font-size: var(--t-base); display: flex; align-items: center; }
+.lock-grid__row:last-child > div { border-bottom: none; }
+.lock-grid__row > div:first-child { color: var(--text); font-weight: 600; }
+.lock-grid__row > div:nth-child(2) { color: var(--text-muted); }
+.lock-grid__row > div:last-child { justify-content: flex-end; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: var(--r-1); font-size: var(--t-sm); font-weight: 500; letter-spacing: 0.02em; }
+.tag--full { background: var(--ok-bg); color: var(--ok); }
+.tag--thin { background: var(--info-bg); color: var(--accent); }
+.tag--scaffold { background: var(--info-bg); color: var(--accent); }
+.tag--schema { background: var(--info-bg); color: var(--accent); }
+.tag--decided { background: var(--accent-soft); color: var(--accent); }
+.tag--partial { background: var(--warn-bg); color: var(--warn); }
+.tag--harden { background: var(--soft); color: var(--text-muted); }
+
+/* === Slide: deferred bullets === */
+.deferred { display: flex; gap: var(--s-7); max-width: 1100px; margin-top: var(--s-3); }
+.deferred__list { flex: 1; display: flex; flex-direction: column; gap: var(--s-3); }
+.deferred__item { padding: var(--s-4); background: var(--soft); border-radius: var(--r-2); border-left: 3px solid var(--text-subtle); }
+.deferred__item-name { font-size: var(--t-lg); font-weight: 500; margin-bottom: 2px; }
+.deferred__item-note { font-size: var(--t-base); color: var(--text-muted); }
+.callout { padding: var(--s-4) var(--s-5); background: var(--accent-soft); border-radius: var(--r-3); border-left: 3px solid var(--accent); max-width: 800px; margin-top: var(--s-4); }
+.callout__label { font-size: var(--t-sm); color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: var(--s-1); }
+.callout__body { font-size: var(--t-lg); color: var(--text); line-height: 1.55; }
+.callout__quote { font-style: italic; color: var(--text-muted); margin-top: var(--s-2); font-size: var(--t-base); }
+
+/* === Slide: iframe wrapper for S7 wireframe === */
+.slide--demo { padding: 0 0 56px 0; overflow: hidden; }
+.demo-shell { display: grid; grid-template-columns: 64px 1fr; height: 100%; position: relative; }
+.demo-side { background: var(--soft); border-right: 1px solid var(--border); padding: var(--s-5) var(--s-2); display: flex; flex-direction: column; gap: var(--s-3); overflow-y: auto; overflow-x: hidden; }
+.demo-side__meta, .demo-side__title, .demo-launch { display: none; }
+.demo-step { padding: var(--s-3) 0; border-radius: var(--r-2); display: flex; align-items: center; justify-content: center; min-height: 36px; cursor: default; transition: background 150ms ease-out; }
+.demo-step:hover { background: var(--accent-soft); }
+.demo-step__num { font-size: var(--t-xs); color: var(--accent); font-weight: 700; letter-spacing: 0.04em; text-align: center; }
+.demo-step__name, .demo-step__hint { display: none; }
+.demo-frame { width: 100%; height: 100%; border: 0; background: var(--bg); }
+
+/* Tooltip rendered globally · positioned via JS on hover */
+.demo-step-tip {
+  position: fixed; display: none; width: 300px;
+  padding: var(--s-3) var(--s-4); background: var(--surface);
+  border: 1px solid var(--border-strong); border-radius: var(--r-3);
+  box-shadow: 0 12px 32px oklch(0% 0 0 / 0.10);
+  z-index: 200; pointer-events: none; transform: translateY(-50%);
+}
+.demo-step-tip.is-visible { display: block; }
+.demo-step-tip__name { font-size: var(--t-md); font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.demo-step-tip__hint { font-size: var(--t-sm); color: var(--text-muted); line-height: 1.55; }
+
+/* === Slide: student journey overview === */
+.journey-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4); max-width: 1100px; margin-top: var(--s-3); }
+.journey-card { padding: var(--s-5) var(--s-4); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-3); display: flex; flex-direction: column; gap: var(--s-2); }
+.journey-card__num { font-size: var(--t-sm); color: var(--accent); font-weight: 600; letter-spacing: 0.08em; }
+.journey-card__name { font-size: var(--t-lg); font-weight: 600; }
+.journey-card__tool { font-size: var(--t-base); color: var(--text-muted); }
+.journey-card__when { font-size: var(--t-sm); color: var(--text-subtle); margin-top: var(--s-2); padding-top: var(--s-2); border-top: 1px solid var(--border); }
+
+/* === Slide: student touchpoint (image + side notes) === */
+.touchpoint { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s-7); margin-top: var(--s-3); flex: 1; min-height: 0; }
+.touchpoint__visual { background: var(--soft); border: 1px solid var(--border); border-radius: var(--r-3); padding: var(--s-4); display: flex; align-items: center; justify-content: center; overflow: hidden; min-height: 0; }
+.touchpoint__visual img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--r-2); box-shadow: 0 4px 16px oklch(0% 0 0 / 0.08); }
+.touchpoint__notes { display: flex; flex-direction: column; gap: var(--s-4); }
+.touchpoint__heading { font-size: var(--t-lg); font-weight: 600; color: var(--text); margin: 0 0 var(--s-3); }
+.touchpoint__points { display: flex; flex-direction: column; gap: var(--s-4); }
+.touchpoint__point { display: flex; gap: var(--s-3); font-size: var(--t-xl); }
+.touchpoint__point-marker { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-top: 10px; flex-shrink: 0; }
+.touchpoint__point-text { color: var(--text-muted); line-height: 1.55; }
+.touchpoint__point-text strong { color: var(--text); font-weight: 600; }
+
+/* === Email mockup === */
+.email { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); width: 100%; max-width: 580px; display: flex; flex-direction: column; box-shadow: 0 4px 16px oklch(0% 0 0 / 0.06); font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+.email__chrome { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--soft); border-radius: var(--r-2) var(--r-2) 0 0; }
+.email__chrome span { width: 10px; height: 10px; border-radius: 50%; background: oklch(85% 0.01 245); }
+.email__subject { padding: var(--s-4) var(--s-5) var(--s-2); font-size: var(--t-lg); font-weight: 600; color: var(--text); }
+.email__meta { padding: 0 var(--s-5) var(--s-3); display: grid; grid-template-columns: 36px 1fr auto; gap: var(--s-3); align-items: center; border-bottom: 1px solid var(--border); padding-bottom: var(--s-3); }
+.email__avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: oklch(100% 0 0); display: grid; place-items: center; font-size: var(--t-sm); font-weight: 600; letter-spacing: 0.02em; }
+.email__from { font-size: var(--t-sm); }
+.email__from-name { font-weight: 600; color: var(--text); }
+.email__from-addr { color: var(--text-subtle); font-size: var(--t-xs); }
+.email__date { font-size: var(--t-xs); color: var(--text-subtle); }
+.email__body { padding: var(--s-5); font-size: var(--t-sm); color: var(--text); line-height: 1.6; }
+.email__body p { margin: 0 0 var(--s-3); }
+.email__steps { list-style: none; padding: 0; margin: 0 0 var(--s-4); display: flex; flex-direction: column; gap: var(--s-3); }
+.email__steps li { display: grid; grid-template-columns: 22px 1fr; gap: var(--s-3); align-items: baseline; }
+.email__steps b { background: var(--accent-soft); color: var(--accent); width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; font-size: var(--t-xs); font-weight: 600; }
+.email__cta { display: inline-block; padding: 7px 14px; background: var(--accent); color: oklch(100% 0 0); border-radius: var(--r-1); font-size: var(--t-xs); font-weight: 500; margin-left: var(--s-2); text-decoration: none; }
+.email__deadline { padding: var(--s-3); background: var(--warn-bg); color: oklch(40% 0.1 60); border-radius: var(--r-1); font-size: var(--t-sm); border-left: 3px solid var(--warn); }
+.email__sign { color: var(--text-muted); }
+
+/* === Discord mockup === */
+.discord { width: 100%; max-width: 640px; height: 480px; border-radius: var(--r-3); overflow: hidden; display: grid; grid-template-columns: 72px 200px 1fr; background: #36393f; color: #dcddde; font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; box-shadow: 0 8px 32px oklch(0% 0 0 / 0.12); font-size: 13px; }
+.discord__servers { background: #202225; padding: 12px 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.discord__server { width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; background: #5865f2; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; transition: border-radius 150ms; }
+.discord__server.is-active { border-radius: 14px; background: #5865f2; box-shadow: 0 0 0 3px #36393f, inset 0 0 0 2px #fff; }
+.discord__server--plus { background: #36393f; color: #3ba55d; }
+.discord__channels { background: #2f3136; padding: 0; display: flex; flex-direction: column; }
+.discord__channels-head { padding: 12px 16px; border-bottom: 1px solid #202225; font-size: 14px; font-weight: 600; color: #fff; box-shadow: 0 1px 0 rgba(0,0,0,0.2); }
+.discord__channels-cat { padding: 16px 8px 4px 16px; font-size: 11px; text-transform: uppercase; color: #8e9297; font-weight: 600; letter-spacing: 0.04em; display: flex; align-items: center; gap: 4px; }
+.discord__channel { padding: 6px 8px 6px 24px; margin: 1px 8px; border-radius: 4px; color: #8e9297; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.discord__channel:hover { background: #36393f; color: #dcddde; }
+.discord__channel.is-active { background: #404249; color: #fff; }
+.discord__channel::before { content: "#"; color: #6d6f78; font-weight: 500; }
+.discord__main { display: flex; flex-direction: column; min-width: 0; }
+.discord__main-head { padding: 12px 16px; border-bottom: 1px solid #26282c; box-shadow: 0 1px 0 rgba(0,0,0,0.2); display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #fff; }
+.discord__main-head::before { content: "#"; color: #8e9297; font-weight: 500; }
+.discord__messages { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.discord__msg { display: grid; grid-template-columns: 40px 1fr; gap: 12px; }
+.discord__msg-av { width: 40px; height: 40px; border-radius: 50%; background: #5865f2; color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 13px; }
+.discord__msg-av--bot { background: #5865f2; }
+.discord__msg-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.discord__msg-head { display: flex; align-items: baseline; gap: 6px; }
+.discord__msg-author { font-weight: 600; color: #fff; font-size: 14px; }
+.discord__msg-tag { background: #5865f2; color: #fff; font-size: 9px; padding: 1px 4px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+.discord__msg-time { font-size: 11px; color: #72767d; }
+.discord__msg-text { font-size: 14px; color: #dcddde; line-height: 1.45; }
+.discord__msg-text strong { color: #fff; }
+.discord__msg-text code { background: #2f3136; padding: 1px 5px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 12px; color: #dcddde; }
+.discord__msg-text ul { margin: 6px 0; padding-left: 18px; }
+.discord__msg-text li { margin: 2px 0; }
+.discord__msg-input { padding: 0 16px 18px; }
+.discord__msg-input-box { background: #40444b; border-radius: 8px; padding: 11px 16px; font-size: 14px; color: #72767d; }
+
+/* === Bot DM mockup (Discord DM variant) === */
+.bot-thread { width: 100%; max-width: 640px; height: 480px; border-radius: var(--r-3); overflow: hidden; background: #36393f; color: #dcddde; display: flex; flex-direction: column; box-shadow: 0 8px 32px oklch(0% 0 0 / 0.12); font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 13px; }
+.bot-thread__head { padding: 14px 16px; border-bottom: 1px solid #26282c; display: flex; align-items: center; gap: 10px; box-shadow: 0 1px 0 rgba(0,0,0,0.2); }
+.bot-thread__head-av { width: 28px; height: 28px; border-radius: 50%; background: #5865f2; color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 11px; }
+.bot-thread__head-meta { display: flex; flex-direction: column; gap: 1px; }
+.bot-thread__head-name { font-size: 14px; font-weight: 600; color: #fff; }
+.bot-thread__head-sub { font-size: 11px; color: #b9bbbe; }
+.bot-thread__body { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.bot-thread__day { text-align: center; font-size: 11px; color: #72767d; padding: 6px 0; position: relative; }
+.bot-thread__day::before, .bot-thread__day::after { content: ""; position: absolute; top: 50%; width: calc(50% - 60px); height: 1px; background: #4f545c; }
+.bot-thread__day::before { left: 0; }
+.bot-thread__day::after { right: 0; }
+.bot-msg { display: grid; grid-template-columns: 40px 1fr; gap: 12px; }
+.bot-msg-av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 13px; color: #fff; }
+.bot-msg-av--bot { background: #5865f2; }
+.bot-msg-av--user { background: oklch(60% 0.14 30); }
+.bot-msg-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bot-msg-head { display: flex; align-items: baseline; gap: 6px; }
+.bot-msg-author { font-weight: 600; color: #fff; font-size: 14px; }
+.bot-msg-tag { background: #5865f2; color: #fff; font-size: 9px; padding: 1px 4px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+.bot-msg-time { font-size: 11px; color: #72767d; }
+.bot-msg-text { font-size: 14px; color: #dcddde; line-height: 1.5; }
+.bot-msg-text code { background: #2f3136; padding: 1px 5px; border-radius: 3px; font-family: "SF Mono", Consolas, monospace; font-size: 12px; color: #dcddde; }
+.bot-card { margin-top: 6px; padding: 10px 12px; background: #2f3136; border-left: 3px solid #5865f2; border-radius: 3px; display: grid; grid-template-columns: auto 1fr; row-gap: 4px; column-gap: 16px; font-size: 12px; }
+.bot-card dt { color: #b9bbbe; }
+.bot-card dd { margin: 0; color: #fff; font-weight: 500; }
+.bot-form { margin-top: 6px; padding: 10px 12px; background: #2f3136; border-left: 3px solid #5865f2; border-radius: 3px; }
+.bot-form__label { font-size: 11px; color: #b9bbbe; margin-bottom: 6px; letter-spacing: 0.02em; }
+.bot-form__buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.bot-form__btn { background: #4f545c; color: #fff; border: none; border-radius: 3px; padding: 5px 10px; font-size: 12px; font-weight: 500; cursor: default; line-height: 1.4; }
+.bot-form__btn--other { background: transparent; border: 1px solid #4f545c; color: #b9bbbe; }
+.bot-form__btn--picked { background: #5865f2; color: #fff; }
+.bot-form__hint { font-size: 10px; color: #72767d; margin-top: 6px; font-style: italic; }
+.bot-pick { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; background: #404249; border-radius: 3px; font-size: 12px; color: #fff; }
+.bot-pick::before { content: "▸"; color: #b9bbbe; }
+
+/* === S0c queue table === */
+.s0c { width: 100%; max-width: 1200px; margin-top: var(--s-3); border: 1px solid var(--border); border-radius: var(--r-3); overflow-y: auto; overflow-x: hidden; background: var(--surface); max-height: calc(100vh - 280px); min-height: 0; }
+.s0c__row { display: grid; grid-template-columns: 36px 1fr 120px 100px; gap: var(--s-4); padding: 10px var(--s-4); border-bottom: 1px solid var(--border); align-items: center; font-size: var(--t-base); cursor: pointer; transition: background 150ms; }
+.s0c__row:last-child { border-bottom: none; }
+.s0c__row:hover { background: var(--soft); }
+.s0c__row.is-open { background: var(--accent-soft); }
+.s0c__row--head { display: grid; grid-template-columns: 36px 1fr 120px 100px; gap: var(--s-4); padding: 10px var(--s-4); background: var(--soft); border-bottom: 1px solid var(--border); font-size: var(--t-sm); font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; position: sticky; top: 0; z-index: 1; }
+.s0c__num { font-weight: 600; color: var(--text-muted); }
+.s0c__title { font-weight: 500; }
+.s0c__owner { font-size: var(--t-sm); color: var(--text-muted); }
+.s0c__status { text-align: right; font-size: var(--t-sm); }
+.s0c__detail { display: none; }
+.s0c__detail.is-open {
+  display: block;
+  position: fixed;
+  left: 6vw;
+  right: 6vw;
+  bottom: calc(14vh + 12px);
+  max-height: min(50vh, 460px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--r-3);
+  box-shadow: 0 16px 48px oklch(0% 0 0 / 0.18);
+  padding: var(--s-5) var(--s-6) var(--s-5) var(--s-6);
+  z-index: 50;
+  font-size: var(--t-base);
+  line-height: 1.6;
+  animation: drawer-in 180ms ease-out;
+}
+@keyframes drawer-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.s0c__detail-close { position: absolute; top: 10px; right: 12px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: transparent; color: var(--text-muted); font-size: 18px; line-height: 1; cursor: pointer; border: none; transition: background 150ms, color 150ms; }
+.s0c__detail-close:hover { background: var(--soft); color: var(--text); }
+.s0c__detail-heading { font-size: var(--t-md); font-weight: 600; color: var(--text); margin: 0 0 var(--s-3); padding-right: var(--s-6); }
+.s0c__detail dl { display: grid; grid-template-columns: 70px 1fr; gap: var(--s-3) var(--s-4); margin: 0; }
+.s0c__detail dt { font-size: var(--t-sm); color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 3px; }
+.s0c__detail dd { margin: 0; color: var(--text); }
+.s0c__detail dd.ask { color: var(--text); font-weight: 500; font-style: italic; }
+
+/* === Closing slide === */
+.closing { display: flex; flex-direction: column; gap: var(--s-5); max-width: 900px; }
+.closing__row { padding: var(--s-4) var(--s-5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-3); }
+.closing__row-label { font-size: var(--t-xs); color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: var(--s-2); }
+.closing__row-body { font-size: var(--t-md); color: var(--text); line-height: 1.5; }
+.closing__thanks { font-size: var(--t-2xl); color: var(--text-muted); margin-top: var(--s-5); }
+
+/* === Print-friendly · disable for slide presentation === */
+@media print {
+  body { overflow: visible; }
+  .slide { display: flex !important; page-break-after: always; position: relative; min-height: 100vh; }
+  .nav { display: none; }
+}
+</style>
+</head>
+<body>
+
+<main class="deck">
+
+<!-- ============================================================ -->
+<!-- Slide 1 · Cover -->
+<!-- ============================================================ -->
+<section class="slide slide--cover is-active" data-id="01">
+  <div class="cover__sprint">Sprint 2 Demo</div>
+  <h1 class="cover__h1">Sprint 2 outputs: clickable wireframe and Sprint 3 locks</h1>
+  <p class="cover__event">Work in Fintech AI Summit 2026 · 28 August venue · 200-student cohort</p>
+  <div class="cover__meta">
+    <div class="cover__meta-item">
+      <span class="cover__meta-label">Date</span>
+      <span class="cover__meta-value">Friday 23 May 2026</span>
+    </div>
+    <div class="cover__meta-item">
+      <span class="cover__meta-label">Audience</span>
+      <span class="cover__meta-value">Matt · Marta · Gupen · Ryan</span>
+    </div>
+    <div class="cover__meta-item">
+      <span class="cover__meta-label">Presenter</span>
+      <span class="cover__meta-value">Soobin Park</span>
+    </div>
+    <div class="cover__meta-item">
+      <span class="cover__meta-label">Length</span>
+      <span class="cover__meta-value">~30 minutes</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Slide 2 · Agenda -->
+<!-- ============================================================ -->
+<section class="slide" data-id="02">
+  <div class="slide__meta"><span>Agenda</span></div>
+  <h2 class="slide__title">What we'll cover today</h2>
+  <div class="agenda">
+    <div class="agenda__row">
+      <div class="agenda__num">1</div>
+      <div class="agenda__label">
+        <span class="agenda__label-main">Sprint 1 feedback &rarr; Sprint 2 scope</span>
+        <span class="agenda__label-sub">What landed, what deferred, what's out of scope.</span>
+      </div>
+    </div>
+    <div class="agenda__row">
+      <div class="agenda__num">2</div>
+      <div class="agenda__label">
+        <span class="agenda__label-main">Matt's daily flow</span>
+        <span class="agenda__label-sub">Clickable wireframe walk-through.</span>
+      </div>
+    </div>
+    <div class="agenda__row">
+      <div class="agenda__num">3</div>
+      <div class="agenda__label">
+        <span class="agenda__label-main">Ambassador's weekly flow</span>
+        <span class="agenda__label-sub">Same dashboard, different permission scope.</span>
+      </div>
+    </div>
+    <div class="agenda__row">
+      <div class="agenda__num">4</div>
+      <div class="agenda__label">
+        <span class="agenda__label-main">Student journey</span>
+        <span class="agenda__label-sub">No dashboard. Four touchpoints &mdash; Luma, email, Discord, bot.</span>
+      </div>
+    </div>
+    <div class="agenda__row">
+      <div class="agenda__num">5</div>
+      <div class="agenda__label">
+        <span class="agenda__label-main">What happens next</span>
+        <span class="agenda__label-sub">Roadmap to August 28 &mdash; Sprint 3, 4, 5 and the Harden window.</span>
+      </div>
+    </div>
+    <div class="agenda__row">
+      <div class="agenda__num">6</div>
+      <div class="agenda__label">
+        <span class="agenda__label-main">Open decisions for today</span>
+        <span class="agenda__label-sub">Ten items still open. We need your sign-off to unblock Sprint 3.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Slide 3 · Section 1a · Locked into Sprint 2 -->
+<!-- ============================================================ -->
+<section class="slide" data-id="03">
+  <div class="slide__meta"><span>1 / 6 &middot; Sprint 1 &rarr; Sprint 2</span><span class="slide__meta-dot"></span><span>Part 1 of 2</span></div>
+  <h2 class="slide__title">What Sprint 1 feedback locked into Sprint 2</h2>
+  <p class="slide__lede">Eight items from the Sprint 1 debrief landed as design decisions over the past two weeks. The right-hand column shows how deep each one goes.</p>
+  <div class="lock-grid">
+    <div class="lock-grid__head">
+      <div>Feedback from Sprint 1</div>
+      <div>Sprint 2 decision</div>
+      <div>Scope</div>
+    </div>
+    <div class="lock-grid__row">
+      <div>Discord as primary channel</div>
+      <div>Four-phase bot rollout across Sprint 3&ndash;4. Email transactional only. Luma as application source.</div>
+      <div><span class="tag tag--decided">Decided</span></div>
+    </div>
+    <div class="lock-grid__row">
+      <div>Target user order: operator first, student second, ambassador as a permission scope</div>
+      <div>Reflected in the dashboard surface inventory and the role-routing rules.</div>
+      <div><span class="tag tag--decided">Decided</span></div>
+    </div>
+    <div class="lock-grid__row">
+      <div>Contact info immediately accessible &mdash; Matt's strongest single ask</div>
+      <div>Quick Contact slide-in panel sits behind every student row on the dashboard.</div>
+      <div><span class="tag tag--full">In, full</span></div>
+    </div>
+    <div class="lock-grid__row">
+      <div>PII / GDPR via Discord username link plus sign-up warnings</div>
+      <div>No token layer for July. Username acts as the join key on both sides; consent step in onboarding.</div>
+      <div><span class="tag tag--decided">Decided</span></div>
+    </div>
+    <div class="lock-grid__row">
+      <div>Boot flow and intervention dashboard</div>
+      <div>Eight-day chase, system categorises, Matt confirms or grants a reasonable-excuse extension.</div>
+      <div><span class="tag tag--full">In, full</span></div>
+    </div>
+    <div class="lock-grid__row">
+      <div>Selection: four-factor manual cull (word count, statement, background, sign-up timing)</div>
+      <div>Hard filter and demographic count are automatic. Tier review and the 100-word read stay with you. Tier count = item 5.</div>
+      <div><span class="tag tag--thin">Thin slice</span></div>
+    </div>
+    <div class="lock-grid__row">
+      <div>Team formation &mdash; Excel pain at 200 students</div>
+      <div>CSV roundtrip. System hands you a CSV with helper buckets; you fill tier and team in Excel; upload commits.</div>
+      <div><span class="tag tag--scaffold">Scaffold</span></div>
+    </div>
+    <div class="lock-grid__row">
+      <div>Waitlist plus replacement &mdash; no system today</div>
+      <div>State machine and priority_score column. No UI, no automation. Your operation stays the same for now.</div>
+      <div><span class="tag tag--schema">Schema only</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Slide 4 · Section 1b · Deferred to Harden -->
+<!-- ============================================================ -->
+<section class="slide" data-id="04">
+  <div class="slide__meta"><span>1 / 6 &middot; Sprint 1 &rarr; Sprint 2</span><span class="slide__meta-dot"></span><span>Part 2 of 2</span></div>
+  <h2 class="slide__title">Out of scope for the July launch</h2>
+  <p class="slide__lede">Five items from Sprint 1 are out of scope for the July launch. The trigger was Matt's Selection Process doc on 10 May, which set Option B for July and parked Option C without a scheduled activation date.</p>
+  <div class="deferred">
+    <div class="deferred__list">
+      <div class="deferred__item">
+        <div class="deferred__item-name">Team auto-generation and balance check validator</div>
+        <div class="deferred__item-note">Bridged by the CSV roundtrip &mdash; the Pool intake CSV ships helper buckets (gender, coding, education); Matt fills tier and team in Excel; upload commits.</div>
+      </div>
+      <div class="deferred__item">
+        <div class="deferred__item-name">Waitlist auto-suggest on boot</div>
+        <div class="deferred__item-note">Bridged by the schema &mdash; every waitlist row carries a priority_score column; Matt picks the replacement from the boot panel.</div>
+      </div>
+      <div class="deferred__item">
+        <div class="deferred__item-name">Claude-assisted statement reading</div>
+        <div class="deferred__item-note">Bridged by the CSV &mdash; the 100-word statement ships alongside applicant data; Matt reads in Excel as today.</div>
+      </div>
+      <div class="deferred__item">
+        <div class="deferred__item-name">Pre-tier suggestion buckets</div>
+        <div class="deferred__item-note">Partially bridged &mdash; the demographic and sign-up timing helper buckets ship in the CSV; the tech-savvy bucket itself does not.</div>
+      </div>
+      <div class="deferred__item">
+        <div class="deferred__item-name">Dashboard v2 polish</div>
+        <div class="deferred__item-note">Wireframe v1 ships; v2 polish only if commissioned later.</div>
+      </div>
+    </div>
+  </div>
+  <div class="callout">
+    <div class="callout__label">Framing</div>
+    <div class="callout__body">For July, the system makes Matt's Excel work faster. It doesn't replace Excel. Auto-recommendation and AI scoring activate after the 28 August cohort, once we have data to calibrate against.</div>
+    <div class="callout__quote">&ldquo;B is the right answer for July; C is a Sprint 5+ ambition.&rdquo; &mdash; Matt, Selection Process doc, 10 May</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Slide 5 · Section 2 · Matt user flow -->
+<!-- ============================================================ -->
+<section class="slide slide--demo" data-id="05">
+  <div class="demo-shell">
+    <aside class="demo-side">
+      <div class="demo-side__meta">2 / 6 &middot; Matt's daily flow</div>
+      <h2 class="demo-side__title">Matt &mdash; operator daily flow</h2>
+      <div class="demo-step">
+        <div class="demo-step__num">Step 1</div>
+        <div class="demo-step__name">Application selection &middot; Pool intake</div>
+        <div class="demo-step__hint">CSV upload, validation summary, 8 demographic dimensions, download for Excel.</div>
+      </div>
+      <div class="demo-step">
+        <div class="demo-step__num">Step 2</div>
+        <div class="demo-step__name">Apply Matt's decisions</div>
+        <div class="demo-step__hint">Upload Excel result. 5 structural checks, 6 balance checks, commit fires Day 0 onboarding. Selection menu greys out until next cohort.</div>
+      </div>
+      <div class="demo-step">
+        <div class="demo-step__num">Step 3</div>
+        <div class="demo-step__name">Cohort overview</div>
+        <div class="demo-step__hint">Cohort active phase entry. Reach a participant search, four at-a-glance tiles, recent activity feed.</div>
+      </div>
+      <div class="demo-step">
+        <div class="demo-step__num">Step 4</div>
+        <div class="demo-step__name">At-risk student detail</div>
+        <div class="demo-step__hint">Activity timeline, chase history, reasonable-excuse log. Quick Contact slide-in answers your strongest debrief feedback.</div>
+      </div>
+      <div class="demo-step">
+        <div class="demo-step__num">Step 5</div>
+        <div class="demo-step__name">Boot trigger queue</div>
+        <div class="demo-step__hint">After 8 days, the system categorises and queues. Three actions per row: confirm boot, grant extension, start intervention.</div>
+      </div>
+      <a class="demo-launch" href="../05_Sprint2/working/S7_Dashboard_Wireframe_v2.html" target="_blank">Open dashboard in new tab &rarr;</a>
+    </aside>
+    <iframe class="demo-frame" src="../05_Sprint2/working/S7_Dashboard_Wireframe_v2.html?embed=1" title="S7 Dashboard wireframe v2"></iframe>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Slide 6 · Section 3 · Ambassador flow -->
+<!-- ============================================================ -->
+<section class="slide slide--demo" data-id="06">
+  <div class="demo-shell">
+    <aside class="demo-side">
+      <div class="demo-side__meta">3 / 6 &middot; Ambassador's weekly flow</div>
+      <h2 class="demo-side__title">Ambassador &mdash; weekly review</h2>
+      <div class="demo-step">
+        <div class="demo-step__num">Step 1</div>
+        <div class="demo-step__name">Role toggle (operator &rarr; ambassador)</div>
+        <div class="demo-step__hint">Visible permission shift &mdash; selection-side hidden, ambassador inbox visible.</div>
+      </div>
+      <div class="demo-step">
+        <div class="demo-step__num">Step 2</div>
+        <div class="demo-step__name">Ambassador inbox</div>
+        <div class="demo-step__hint">Unreachable triage. Cases where the chase channel failed &mdash; email bounce, Discord DM failure.</div>
+      </div>
+      <div class="demo-step">
+        <div class="demo-step__num">Step 3</div>
+        <div class="demo-step__name">Action panel per row</div>
+        <div class="demo-step__hint">Two actions: Start intervention (48h window), or forward to Matt (boot queue + optional note). Every action writes an audit row.</div>
+      </div>
+      <div class="demo-step">
+        <div class="demo-step__num">Step 4</div>
+        <div class="demo-step__name">PII restriction</div>
+        <div class="demo-step__hint">Open question 1-followup &mdash; whether ambassadors see contact details or a masked view. Plus boot authority Matt-only &middot; long-tail items (peer rating, removal conversation) land Sprint 4+.</div>
+      </div>
+      <a class="demo-launch" href="../05_Sprint2/working/S7_Dashboard_Wireframe_v2.html" target="_blank">Open dashboard in new tab &rarr;</a>
+    </aside>
+    <iframe class="demo-frame" src="../05_Sprint2/working/S7_Dashboard_Wireframe_v2.html?embed=1" title="S7 Dashboard wireframe v2"></iframe>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Slide 7 · Section 4 intro · Student journey overview -->
+<!-- ============================================================ -->
+<section class="slide" data-id="07">
+  <div class="slide__meta"><span>4 / 6 &middot; Student journey</span></div>
+  <h2 class="slide__title">Student journey &mdash; four touchpoints, no dashboard</h2>
+  <p class="slide__lede">Per the single-primary-channel decision, students never see a web surface. They live inside Luma, email, and Discord &mdash; tools they already use. The system meets them there.</p>
+  <div class="journey-grid">
+    <div class="journey-card">
+      <div class="journey-card__num">Touchpoint 1</div>
+      <div class="journey-card__name">Apply</div>
+      <div class="journey-card__tool">Luma application form</div>
+      <div class="journey-card__when">Day &minus;30 to &minus;14 &middot; pre-cohort</div>
+    </div>
+    <div class="journey-card">
+      <div class="journey-card__num">Touchpoint 2</div>
+      <div class="journey-card__name">Receive invite</div>
+      <div class="journey-card__tool">Email (transactional)</div>
+      <div class="journey-card__when">Day &minus;7 &middot; selection notification</div>
+    </div>
+    <div class="journey-card">
+      <div class="journey-card__num">Touchpoint 3</div>
+      <div class="journey-card__name">Join</div>
+      <div class="journey-card__tool">Discord server</div>
+      <div class="journey-card__when">Day &minus;3 to 0 &middot; cohort entry</div>
+    </div>
+    <div class="journey-card">
+      <div class="journey-card__num">Touchpoint 4</div>
+      <div class="journey-card__name">Engage</div>
+      <div class="journey-card__tool">Discord bot DMs</div>
+      <div class="journey-card__when">Day 0 to 8 &middot; chase window</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Slide 8 · Student touchpoint 1 · Luma -->
+<!-- ============================================================ -->
+<section class="slide" data-id="08">
+  <div class="slide__meta"><span>4 / 6 &middot; Student journey</span><span class="slide__meta-dot"></span><span>Touchpoint 1 of 4</span></div>
+  <h2 class="slide__title">1. Apply via Luma</h2>
+  <div class="touchpoint">
+    <div class="touchpoint__visual">
+      <img src="../02_Reference/temp/luma_application_capture_image.png" alt="Luma application form for Work in Fintech AI Summit 2026">
+    </div>
+    <div class="touchpoint__notes">
+      <h3 class="touchpoint__heading">What the system reads from this form</h3>
+      <div class="touchpoint__points">
+        <div class="touchpoint__point">
+          <span class="touchpoint__point-marker"></span>
+          <span class="touchpoint__point-text"><strong>Identity and contact.</strong> Name, email, phone, LinkedIn &mdash; the same fields Matt already uses in Excel.</span>
+        </div>
+        <div class="touchpoint__point">
+          <span class="touchpoint__point-marker"></span>
+          <span class="touchpoint__point-text"><strong>Hard-filter fields.</strong> Date of birth (age floor 18) and the 100-word "why you want to come" free-text (word-count cull).</span>
+        </div>
+        <div class="touchpoint__point">
+          <span class="touchpoint__point-marker"></span>
+          <span class="touchpoint__point-text"><strong>Demographic balance fields.</strong> Gender, education level, plus background and coding ability on later screens. Used for cohort balance, not as filters.</span>
+        </div>
+        <div class="touchpoint__point">
+          <span class="touchpoint__point-marker"></span>
+          <span class="touchpoint__point-text"><strong>Sign-up timestamp.</strong> Becomes the first-come signal in the helper buckets you'll see in the CSV download.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Slide 9 · Student touchpoint 2 · Email -->
+<!-- ============================================================ -->
+<section class="slide" data-id="09">
+  <div class="slide__meta"><span>4 / 6 &middot; Student journey</span><span class="slide__meta-dot"></span><span>Touchpoint 2 of 4</span></div>
+  <h2 class="slide__title">2. Receive the selection invite</h2>
+  <div class="touchpoint">
+    <div class="touchpoint__visual">
+      <div class="email">
+        <div class="email__chrome"><span></span><span></span><span></span></div>
+        <div class="email__subject">You're in: Work in Fintech AI Summit 2026 &mdash; confirm in three steps</div>
+        <div class="email__meta">
+          <div class="email__avatar">WF</div>
+          <div class="email__from">
+            <div class="email__from-name">WiF team</div>
+            <div class="email__from-addr">hello@workinfintech.co.uk &middot; to Aisha</div>
+          </div>
+          <div class="email__date">Tue 28 Jul, 10:14</div>
+        </div>
+        <div class="email__body">
+          <p>Hi Aisha,</p>
+          <p>You've been selected for the Work in Fintech AI Summit on Friday 28 August at our London venue. Three steps to confirm your place:</p>
+          <ol class="email__steps">
+            <li><b>1</b><span>Join the WiF Discord server. <a class="email__cta" href="#">Open invite</a></span></li>
+            <li><b>2</b><span>Read the expectation contract. About 3 minutes. <a class="email__cta" href="#">Open page</a></span></li>
+            <li><b>3</b><span>Read the onboarding guide. <a class="email__cta" href="#">Open guide</a></span></li>
+          </ol>
+          <p class="email__deadline">Please complete all three by <strong>Friday 31 July, 23:59 UK time</strong>. After that, your place is offered to the waitlist.</p>
+          <p class="email__sign">See you in August.<br>&mdash; Matt and the WiF team</p>
+        </div>
+      </div>
+    </div>
+    <div class="touchpoint__notes">
+      <h3 class="touchpoint__heading">What this email does</h3>
+      <div class="touchpoint__points">
+        <div class="touchpoint__point">
+          <span class="touchpoint__point-marker"></span>
+          <span class="touchpoint__point-text"><strong>Transactional, not marketing.</strong> Resend handles delivery. One purpose per email so deliverability stays clean.</span>
+        </div>
+        <div class="touchpoint__point">
+          <span class="touchpoint__point-marker"></span>
+          <span class="touchpoint__point-text"><strong>Three-step CTA.</strong> Discord join + expectation contract + onboarding guide. Non-confirmation by deadline flags the student for your review.</span>
+        </div>
+        <div class="touchpoint__point">
+          <span class="touchpoint__point-marker"></span>
+          <span class="touchpoint__point-text"><strong>Hard deadline.</strong> Frames the place as transferable. Sets the upstream expectation that engagement matters.</span>
+        </div>
+        <div class="touchpoint__point">
+          <span class="touchpoint__point-marker"></span>
+          <span class="touchpoint__point-text"><strong>Open decision today.</strong> Whether a manual gate sits between OAuth and channel auto-assign &mdash; item 1 in the queue.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Slide 10 · Student touchpoint 3 · Discord entry -->
+<!-- ============================================================ -->
+<section class="slide" data-id="10">
+  <div class="slide__meta"><span>4 / 6 &middot; Student journey</span><span class="slide__meta-dot"></span><span>Touchpoint 3 of 4</span></div>
+  <h2 class="slide__title">3. Join Discord</h2>
+  <div class="touchpoint">
+    <div class="touchpoint__visual">
+      <div class="discord">
+        <div class="discord__servers">
+          <div class="discord__server is-active">WiF</div>
+          <div class="discord__server" style="background:#3ba55d">U</div>
+          <div class="discord__server" style="background:#ed4245">SC</div>
+          <div class="discord__server discord__server--plus">+</div>
+        </div>
+        <div class="discord__channels">
+          <div class="discord__channels-head">WiF &mdash; AI Summit 2026</div>
+          <div class="discord__channels-cat">Welcome</div>
+          <div class="discord__channel">rules</div>
+          <div class="discord__channel">announcements</div>
+          <div class="discord__channels-cat">Your cohort</div>
+          <div class="discord__channel is-active">cohort-aug28</div>
+          <div class="discord__channel">team-04</div>
+          <div class="discord__channel">help</div>
+        </div>
+        <div class="discord__main">
+          <div class="discord__main-head">cohort-aug28</div>
+          <div class="discord__messages">
+            <div class="discord__msg">
+              <div class="discord__msg-av discord__msg-av--bot">B</div>
+              <div class="discord__msg-body">
+                <div class="discord__msg-head">
+                  <span class="discord__msg-author">WiF bot</span>
+                  <span class="discord__msg-tag">App</span>
+                  <span class="discord__msg-time">Today at 14:02</span>
+                </div>
+                <div class="discord__msg-text">
+                  Welcome to the WiF AI Summit cohort, <strong>Aisha</strong>. You've been auto-assigned to <code>#cohort-aug28</code> and given the <code>Aug28 &middot; Participant</code> role.<br><br>
+                  Quick start:
+                  <ul>
+                    <li>Day-by-day plan pinned in this channel.</li>
+                    <li>Use <code>/excuse</code> if life gets in the way of the Day 0&ndash;8 prep window.</li>
+                    <li>Reply with <strong>hi</strong> so we know you're here.</li>
+                  </ul>
+                  Heads-up: if we don't see you for 5 days, we'll send a check-in. After 8 days of silence your place goes to the waitlist. Full rules in #rules.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="discord__msg-input">
+            <div class="discord__msg-input-box">Message #cohort-aug28</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="touchpoint__notes">
+      <h3 class="touchpoint__heading">What happens on join</h3>
+      <div class="touchpoint__points">
+        <div class="touchpoint__point">
+          <span class="touchpoint__point-marker"></span>
+          <span class="touchpoint__point-text"><strong>OAuth links Discord username to Supabase record.</strong> Per the PII decision, no token layer &mdash; the username itself is the join key.</span>
+        </div>
+        <div class="touchpoint__point">
+          <span class="touchpoint__point-marker"></span>
+          <span class="touchpoint__point-text"><strong>Role and channel auto-assign.</strong> Bot writes the role, drops them into their cohort channel, posts the welcome message.</span>
+        </div>
+        <div class="touchpoint__point">
+          <span class="touchpoint__point-marker"></span>
+          <span class="touchpoint__point-text"><strong>The chase rule is stated upfront.</strong> Per the &ldquo;clear early expectations&rdquo; principle &mdash; students see the 8-day rule before it ever applies to them.</span>
+        </div>
+        <div class="touchpoint__point">
+          <span class="touchpoint__point-marker"></span>
+          <span class="touchpoint__point-text"><strong>Open decision today.</strong> Categories of rules to surface in the expectation contract page &mdash; item 2 in the queue.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Slide 11 · Student touchpoint 4 · Bot interaction -->
+<!-- ============================================================ -->
+<section class="slide" data-id="11">
+  <div class="slide__meta"><span>4 / 6 &middot; Student journey</span><span class="slide__meta-dot"></span><span>Touchpoint 4 of 4</span></div>
+  <h2 class="slide__title">4. Day 5 chase, reasonable excuse, status</h2>
+  <div class="touchpoint">
+    <div class="touchpoint__visual">
+      <div class="bot-thread">
+        <div class="bot-thread__head">
+          <div class="bot-thread__head-av">B</div>
+          <div class="bot-thread__head-meta">
+            <div class="bot-thread__head-name">WiF bot</div>
+            <div class="bot-thread__head-sub">Direct message &middot; cohort-aug28</div>
+          </div>
+        </div>
+        <div class="bot-thread__body">
+          <div class="bot-thread__day">Tuesday 4 August</div>
+          <div class="bot-msg">
+            <div class="bot-msg-av bot-msg-av--bot">B</div>
+            <div class="bot-msg-body">
+              <div class="bot-msg-head">
+                <span class="bot-msg-author">WiF bot</span>
+                <span class="bot-msg-tag">App</span>
+                <span class="bot-msg-time">09:00</span>
+              </div>
+              <div class="bot-msg-text">
+                Hi Aisha &mdash; quick check-in. We haven't seen you in <code>#cohort-aug28</code> since the invite went out on 30 July. Everything OK?<br><br>
+                Reply here, or use <code>/excuse</code> if you need a short break.
+              </div>
+            </div>
+          </div>
+          <div class="bot-msg">
+            <div class="bot-msg-av bot-msg-av--user">A</div>
+            <div class="bot-msg-body">
+              <div class="bot-msg-head">
+                <span class="bot-msg-author">Aisha</span>
+                <span class="bot-msg-time">22:41</span>
+              </div>
+              <div class="bot-msg-text"><code>/excuse</code></div>
+            </div>
+          </div>
+          <div class="bot-msg">
+            <div class="bot-msg-av bot-msg-av--bot">B</div>
+            <div class="bot-msg-body">
+              <div class="bot-msg-head">
+                <span class="bot-msg-author">WiF bot</span>
+                <span class="bot-msg-tag">App</span>
+                <span class="bot-msg-time">22:41</span>
+              </div>
+              <div class="bot-msg-text">
+                Pick a reason for the extension:
+                <div class="bot-form">
+                  <div class="bot-form__buttons">
+                    <button class="bot-form__btn" type="button">Illness or medical emergency</button>
+                    <button class="bot-form__btn" type="button">Family emergency or bereavement</button>
+                    <button class="bot-form__btn" type="button">Work or academic conflict</button>
+                    <button class="bot-form__btn" type="button">Personal circumstances</button>
+                    <button class="bot-form__btn bot-form__btn--other" type="button">Other (please specify)</button>
+                  </div>
+                  <div class="bot-form__hint">Optional: attach supporting evidence (file)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bot-msg">
+            <div class="bot-msg-av bot-msg-av--user">A</div>
+            <div class="bot-msg-body">
+              <div class="bot-msg-head">
+                <span class="bot-msg-author">Aisha</span>
+                <span class="bot-msg-time">22:42</span>
+              </div>
+              <div class="bot-msg-text"><span class="bot-pick">Work or academic conflict</span></div>
+            </div>
+          </div>
+          <div class="bot-msg">
+            <div class="bot-msg-av bot-msg-av--bot">B</div>
+            <div class="bot-msg-body">
+              <div class="bot-msg-head">
+                <span class="bot-msg-author">WiF bot</span>
+                <span class="bot-msg-tag">App</span>
+                <span class="bot-msg-time">22:42</span>
+              </div>
+              <div class="bot-msg-text">
+                Logged. Extension granted. Matt's been notified.
+                <dl class="bot-card">
+                  <dt>Reason</dt><dd>Work or academic conflict</dd>
+                  <dt>New deadline</dt><dd>Fri 7 Aug, end of day (3-day default)</dd>
+                  <dt>Notified</dt><dd>Matt (operator)</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="touchpoint__notes">
+      <h3 class="touchpoint__heading">What's happening underneath</h3>
+      <div class="touchpoint__points">
+        <div class="touchpoint__point">
+          <span class="touchpoint__point-marker"></span>
+          <span class="touchpoint__point-text"><strong>Chase fires on Day 5, 6, 7.</strong> Each one is a programmable touch &mdash; Discord first, email as backup if Discord delivery fails.</span>
+        </div>
+        <div class="touchpoint__point">
+          <span class="touchpoint__point-marker"></span>
+          <span class="touchpoint__point-text"><strong>Form-coded auto-grant.</strong> Student picks one of four reasons via the <code>/excuse</code> form. Bot extends the deadline by three days (default). No natural-language parsing &mdash; <code>'Other'</code> selections and free-text replies route to the human-review queue.</span>
+        </div>
+        <div class="touchpoint__point">
+          <span class="touchpoint__point-marker"></span>
+          <span class="touchpoint__point-text"><strong>Day 8 categorise.</strong> Backend categorises into four states. Bridgeable + life event auto-route to extension or intervention. Disengagement + unreachable surface as the two cause badges in your boot queue. Your call comes in there.</span>
+        </div>
+        <div class="touchpoint__point">
+          <span class="touchpoint__point-marker"></span>
+          <span class="touchpoint__point-text"><strong>Open decisions today.</strong> Lifetime cap on extensions (item 3) and the SLA breach window before fallback action (item 4).</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Slide 12 · Section 5 · Roadmap / What happens next -->
+<!-- ============================================================ -->
+<section class="slide" data-id="12">
+  <div class="slide__meta"><span>5 / 6 &middot; Roadmap</span></div>
+  <h2 class="slide__title">What happens next</h2>
+  <p class="slide__lede">Sprint 3 starts Monday. Roadmap from here, then the open locks.</p>
+  <div class="closing">
+    <div class="closing__row">
+      <div class="closing__row-label">Sprint 3 &middot; Monday 26 May &ndash; 6 June &middot; Foundation + selection + Matt-side</div>
+      <div class="closing__row-body"><strong>Week 1 (26&ndash;30 May):</strong> Auth and Luma ingest land. Dashboard v0 cohort table skeleton in place.<br><strong>Week 2 (31 May &ndash; 6 June):</strong> Selection engine &mdash; hard filter plus filter_rules admin UI. Dashboard v0 status view. Onboarding flow wires through.<br>All built off the design specs we locked in Sprint 2. Today's open locks feed directly into this work.</div>
+    </div>
+    <div class="closing__row">
+      <div class="closing__row-label">Sprint 4 &middot; 7 &ndash; 20 June &middot; Chase + boot + team + student surface</div>
+      <div class="closing__row-body">Chase 8-day timing in full, boot flow with confirm and reasonable-excuse override, team CSV import, waitlist schema, plus the student-side status reflection through the Discord bot.</div>
+    </div>
+    <div class="closing__row">
+      <div class="closing__row-label">Sprint 5 &middot; 21 June &ndash; 3 July &middot; End-to-end + beta + ambassador</div>
+      <div class="closing__row-body">Ambassador permission scope and the six long-tail capabilities. End-to-end pipeline tested. Beta deployment to a live cohort.</div>
+    </div>
+    <div class="closing__row">
+      <div class="closing__row-label">4 July &ndash; 28 August &middot; Operational run-up to the August 28 event</div>
+      <div class="closing__row-body">No new feature build after Sprint 5. The window runs operationally &mdash; dress rehearsal preparation, production readiness checks, day-of event operations. The auto-features marked out of scope earlier (team builder + balance check, waitlist auto-suggest, AI-assisted scoring) stay out of scope for this launch.</div>
+    </div>
+    <div class="closing__row">
+      <div class="closing__row-label">PM coordination &middot; Sprint 3 cover</div>
+      <div class="closing__row-body">I'm on a pre-booked holiday from 3 to 13 June. That covers the last week of Sprint 3 and the first week of Sprint 4. Design and engineering scope are locked with no outstanding PM feedback &mdash; Sprint 3 runs as a dev-side owned phase. On return, I'll catch up on progress, apply any improvements from the build, and set up the test plan.</div>
+    </div>
+    <div class="closing__row">
+      <div class="closing__row-label">Delivery risk + mitigation</div>
+      <div class="closing__row-body"><strong>Risk 1:</strong> Sprint 3 starting cleanly depends on locking the ten open decisions by end of May. <em>Mitigation:</em> the queue we walk through next &mdash; Matt locks decisions by end of May, in the room or via email follow-up.<br><strong>Risk 2:</strong> Sprint 4 and 5 carry the most complex logic in tight 2-week windows. <em>Mitigation:</em> Sprint 3 onwards is a dev-owned phase, dev-side delivery timeline is the critical path. Five features already cut from July scope.<br><strong>Risk 3:</strong> August 28 launch readiness. <em>Mitigation:</em> 8-week Harden window (4 July &ndash; 28 August) absorbs calibration + dress rehearsal.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Slide 13 · Section 6 · S0c queue -->
+<!-- ============================================================ -->
+<section class="slide" data-id="13">
+  <div class="slide__meta"><span>6 / 6 &middot; Open decisions for today</span></div>
+  <h2 class="slide__title">Ten items we need locked today</h2>
+  <p class="slide__lede">All ten locked by end of May. Anything not closed in the room today follows up by email this week.</p>
+  <div class="s0c">
+    <div class="s0c__row--head">
+      <div>#</div><div>Decision</div><div>Owner</div><div>Status</div>
+    </div>
+    <div class="s0c__row" data-detail="d1"><div class="s0c__num">1</div><div class="s0c__title">Manual gate before Discord auto-assign?</div><div class="s0c__owner">Matt</div><div class="s0c__status">Open</div></div>
+    <div class="s0c__detail" id="d1">
+      <dl>
+        <dt>What</dt><dd>After selection, the student clicks the invite, completes Discord OAuth, and is auto-assigned to their cohort channel. Question is whether a manual approval gate sits between OAuth and auto-assign.</dd>
+        <dt>Why</dt><dd>Discord join exposes username and identity to the cohort. If Luma application is sufficient verification, OAuth-to-channel is faster and lighter on your time. If additional checks are needed (e.g., duplicate identity), we need the gate.</dd>
+        <dt class="ask">Ask</dt><dd class="ask">Can selected students be auto-assigned on OAuth completion, or do you want a manual approval step?</dd>
+      </dl>
+    </div>
+    <div class="s0c__row" data-detail="d2"><div class="s0c__num">2</div><div class="s0c__title">Expectation contract content &mdash; three categories?</div><div class="s0c__owner">Matt + Marta</div><div class="s0c__status">Open</div></div>
+    <div class="s0c__detail" id="d2">
+      <dl>
+        <dt>What</dt><dd>Page students agree to during onboarding. PM draft proposes three buckets: attendance commitment, communication etiquette, code of conduct.</dd>
+        <dt>Why</dt><dd>Sprint 1 design principle is clear early expectations at sign-up. Right now rules live in your head and only surface at enforcement. Categories define what gets codified vs left informal.</dd>
+        <dt class="ask">Ask</dt><dd class="ask">Do these three categories cover what you'd put in writing? Anything missing or that shouldn't be there?</dd>
+      </dl>
+    </div>
+    <div class="s0c__row" data-detail="d3"><div class="s0c__num">3</div><div class="s0c__title">Extension + intervention combined limit per cohort</div><div class="s0c__owner">Matt + Marta</div><div class="s0c__status">PM draft 3 &amp; 15 %</div></div>
+    <div class="s0c__detail" id="d3">
+      <dl>
+        <dt>What</dt><dd>A cap on how many extensions and personalised interventions a single cohort can absorb. PM draft: 3 per student lifetime, 15 % of the cohort overall.</dd>
+        <dt>Why</dt><dd>Without a cap, "being lenient" scales linearly with cohort size. 200 students &times; 3 extensions = 600 extra decisions on your plate. A cap forces escalation when the cohort breaches the threshold.</dd>
+        <dt class="ask">Ask</dt><dd class="ask">Does the cap concept make sense? Are 3-per-student and 15 %-cohort the right numbers, or do you have different in mind?</dd>
+      </dl>
+    </div>
+    <div class="s0c__row" data-detail="d4"><div class="s0c__num">4</div><div class="s0c__title">SLA breach final action window</div><div class="s0c__owner">Matt</div><div class="s0c__status">PM draft 72 h</div></div>
+    <div class="s0c__detail" id="d4">
+      <dl>
+        <dt>What</dt><dd>When you don't confirm a boot or extension decision within the SLA window, the system takes a fallback action automatically (route to ambassador, or auto-extend). PM draft window is 72 hours.</dd>
+        <dt>Why</dt><dd>Without a breach action, queue items can sit indefinitely. 72 hours gives you a reasonable working window without leaving students hanging.</dd>
+        <dt class="ask">Ask</dt><dd class="ask">Is 72 hours the right point for the fallback to kick in?</dd>
+      </dl>
+    </div>
+    <div class="s0c__row" data-detail="d5"><div class="s0c__num">5</div><div class="s0c__title">Tier granularity &mdash; naming or count?</div><div class="s0c__owner">Matt</div><div class="s0c__status">Wireframe shows 3</div></div>
+    <div class="s0c__detail" id="d5">
+      <dl>
+        <dt>What</dt><dd>Tier framing for selection review. Three framings on the table: your Selection Process doc 3-tier (daffos / maybes / reserve), our wireframe 3-tier (daffos / waitlist / rejected), or the Sprint 1 debrief 2-tier (tier 1 / tier 2). Same count for your doc and the wireframe, but we've merged maybes and reserve into waitlist.</dd>
+        <dt>Why</dt><dd>The CSV <code>tier</code> column enum is locked at this decision. Sprint 3 implementation starts Monday, so we need it before then. Wireframe currently shows 3-tier with waitlist; switching to your doc's daffos/maybes/reserve naming is a small patch.</dd>
+        <dt class="ask">Ask</dt><dd class="ask">Which framing should the CSV <code>tier</code> column use?</dd>
+      </dl>
+    </div>
+    <div class="s0c__row" data-detail="d6"><div class="s0c__num">6</div><div class="s0c__title">Daffos &rarr; team formation via CSV roundtrip</div><div class="s0c__owner">Matt</div><div class="s0c__status">Open</div></div>
+    <div class="s0c__detail" id="d6">
+      <dl>
+        <dt>What</dt><dd>After Pool intake, the system gives you a CSV with applicant data, demographic, and helper buckets. You fill <code>tier</code> and <code>team_id</code> in Excel, then upload to commit teams. No in-app team builder.</dd>
+        <dt>Why</dt><dd>Directly reflects your &ldquo;Option B for July, Option C for Sprint 5+&rdquo; framing. The system speeds up your Excel work without replacing it.</dd>
+        <dt class="ask">Ask</dt><dd class="ask">Does the CSV roundtrip approach fit your actual Excel workflow, or is there anything you'd want inside the system?</dd>
+      </dl>
+    </div>
+    <div class="s0c__row" data-detail="d7"><div class="s0c__num">7</div><div class="s0c__title">Drop the ethnicity cleanup widget</div><div class="s0c__owner">Marta + Matt</div><div class="s0c__status">Cut proposed</div></div>
+    <div class="s0c__detail" id="d7">
+      <dl>
+        <dt>What</dt><dd>We considered an admin widget to normalise the free-text ethnicity values from Luma. Proposal: cut it. Use broad categories (about six) plus an &ldquo;Other&rdquo; fallback at ingest time, no cleanup UI.</dd>
+        <dt>Why</dt><dd>Sensitive data under UK GDPR Article 9. Less manipulation = less risk. Broad categories are sufficient for the balance read that your Selection Process doc describes (&ldquo;balance check, not filter&rdquo;).</dd>
+        <dt class="ask">Ask</dt><dd class="ask">Confirm: no cleanup widget, broad categories plus &ldquo;Other&rdquo; only, set at ingest. OK?</dd>
+      </dl>
+    </div>
+    <div class="s0c__row" data-detail="d8"><div class="s0c__num">8</div><div class="s0c__title">Admin override workflow split</div><div class="s0c__owner">Matt</div><div class="s0c__status">Open</div></div>
+    <div class="s0c__detail" id="d8">
+      <dl>
+        <dt>What</dt><dd>When you override a system decision &mdash; admit a failed-validation applicant, change a team mid-event &mdash; where does that happen? Selection side: covered by an <code>admin_override_reason</code> column in the CSV. In-cohort boot side: separate dashboard surface.</dd>
+        <dt>Why</dt><dd>Keeps the override pattern aligned with the tool you're already using for each side. Avoids two competing admin UIs.</dd>
+        <dt class="ask">Ask</dt><dd class="ask">Selection overrides via CSV, in-cohort overrides via dashboard. Both OK?</dd>
+      </dl>
+    </div>
+    <div class="s0c__row" data-detail="d9"><div class="s0c__num">9</div><div class="s0c__title">CSV roundtrip format &mdash; exact columns</div><div class="s0c__owner">Matt</div><div class="s0c__status">Email drafted</div></div>
+    <div class="s0c__detail" id="d9">
+      <dl>
+        <dt>What</dt><dd>Exact CSV column schema (22 columns &mdash; 19 system + 3 you fill), validation rules (5 structural + 6 balance), Excel-friendly format. I have an email drafted to ask for a sample of your last cohort CSV so the column shape matches your actual workflow.</dd>
+        <dt>Why</dt><dd>So you don't have to learn a new column layout. Blocks Sprint 3 implementation start on Monday.</dd>
+        <dt class="ask">Ask</dt><dd class="ask">Could you share a previous cohort CSV so we lock the column shape to your workflow? Happy to walk through it live now if that's easier.</dd>
+      </dl>
+    </div>
+    <div class="s0c__row" data-detail="d10"><div class="s0c__num">10</div><div class="s0c__title">Email automation &mdash; trigger + template setup</div><div class="s0c__owner">Matt</div><div class="s0c__status">PM draft Resend</div></div>
+    <div class="s0c__detail" id="d10">
+      <dl>
+        <dt>What</dt><dd>How the selection invite email actually fires. Default proposal is Resend for transactional sends, but the trigger logic and template setup haven't been locked.</dd>
+        <dt>Why</dt><dd>The email is the upstream signal that hands the student to onboarding. If trigger or template is wrong, students don't enter the chase window at the right time.</dd>
+        <dt class="ask">Ask</dt><dd class="ask">Confirm Resend for transactional sends, with the trigger and template structure set up by the dev side. Anything you want to weigh in on?</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Global tooltip · positioned via JS on demo-step hover -->
+<div class="demo-step-tip" id="demoStepTip" role="tooltip" aria-hidden="true"></div>
+
+<!-- ============================================================ -->
+<!-- Bottom navigation -->
+<!-- ============================================================ -->
+<nav class="nav">
+  <button class="nav__btn nav__btn--prev" type="button">&lsaquo; Prev</button>
+  <span class="nav__counter">1 / 14</span>
+  <div class="nav__dots"></div>
+  <button class="nav__btn nav__btn--next" type="button">Next &rsaquo;</button>
+  <span class="nav__title">WiF Sprint 2 Demo &middot; 23 May 2026</span>
+</nav>
+
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const counter = document.querySelector('.nav__counter');
+  const dotsContainer = document.querySelector('.nav__dots');
+  const prevBtn = document.querySelector('.nav__btn--prev');
+  const nextBtn = document.querySelector('.nav__btn--next');
+  let current = 0;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'nav__dot';
+    dot.type = 'button';
+    dot.title = 'Go to slide ' + (i + 1);
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+  });
+  const dots = Array.from(dotsContainer.children);
+
+  function render () {
+    slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+    dots.forEach((d, i) => d.classList.toggle('is-current', i === current));
+    counter.textContent = (current + 1) + ' / ' + total;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function closeAllDetails () {
+    document.querySelectorAll('.s0c__detail.is-open').forEach((d) => d.classList.remove('is-open'));
+    document.querySelectorAll('.s0c__row.is-open').forEach((r) => r.classList.remove('is-open'));
+  }
+
+  function goTo (i) {
+    closeAllDetails();
+    current = Math.max(0, Math.min(total - 1, i));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+    else if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
+  });
+
+  // S0c row click → opens fixed bottom drawer with detail
+  document.querySelectorAll('.s0c__row[data-detail]').forEach((row) => {
+    row.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = row.getAttribute('data-detail');
+      const detail = document.getElementById(id);
+      const isOpen = detail.classList.contains('is-open');
+      closeAllDetails();
+      if (!isOpen) {
+        // Inject close button + heading once
+        if (!detail.querySelector('.s0c__detail-close')) {
+          const closeBtn = document.createElement('button');
+          closeBtn.className = 's0c__detail-close';
+          closeBtn.type = 'button';
+          closeBtn.setAttribute('aria-label', 'Close');
+          closeBtn.textContent = '×';
+          closeBtn.addEventListener('click', (ev) => { ev.stopPropagation(); closeAllDetails(); });
+          detail.prepend(closeBtn);
+          const heading = document.createElement('div');
+          heading.className = 's0c__detail-heading';
+          const num = row.querySelector('.s0c__num').textContent;
+          const title = row.querySelector('.s0c__title').textContent;
+          heading.textContent = num + '. ' + title;
+          closeBtn.after(heading);
+        }
+        detail.classList.add('is-open');
+        row.classList.add('is-open');
+      }
+    });
+  });
+
+  // Click outside drawer closes it (but ignore clicks on rows themselves, handled above)
+  document.addEventListener('click', (e) => {
+    const openDetail = document.querySelector('.s0c__detail.is-open');
+    if (!openDetail) return;
+    if (openDetail.contains(e.target)) return;
+    if (e.target.closest('.s0c__row[data-detail]')) return;
+    closeAllDetails();
+  });
+
+  // Escape closes drawer
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.querySelector('.s0c__detail.is-open')) {
+      closeAllDetails();
+    }
+  });
+
+  // Demo-step hover tooltip · slides 5 & 6
+  const stepTip = document.getElementById('demoStepTip');
+  document.querySelectorAll('.demo-step').forEach((step) => {
+    const name = step.querySelector('.demo-step__name')?.textContent.trim() || '';
+    const hint = step.querySelector('.demo-step__hint')?.textContent.trim() || '';
+    step.addEventListener('mouseenter', () => {
+      stepTip.innerHTML = '<div class="demo-step-tip__name"></div><div class="demo-step-tip__hint"></div>';
+      stepTip.querySelector('.demo-step-tip__name').textContent = name;
+      stepTip.querySelector('.demo-step-tip__hint').textContent = hint;
+      const rect = step.getBoundingClientRect();
+      stepTip.style.left = (rect.right + 12) + 'px';
+      stepTip.style.top = (rect.top + rect.height / 2) + 'px';
+      stepTip.classList.add('is-visible');
+      stepTip.setAttribute('aria-hidden', 'false');
+    });
+    step.addEventListener('mouseleave', () => {
+      stepTip.classList.remove('is-visible');
+      stepTip.setAttribute('aria-hidden', 'true');
+    });
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>
